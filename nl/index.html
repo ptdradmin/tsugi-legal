@@ -2,66 +2,52 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>TSUGI — Un hub, pas dix apps</title>
+<title>TSUGI — Les prochaines sorties anime, manga, séries, films et jeux</title>
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<meta name="description" content="Anime, manga, manhwa, manhua, webtoons, series, dramas, movies and video games — tracked, rated and updated in one place, on every device.">
+<meta name="description" content="TSUGI montre ce qui sort et quand : anime, manga, manhwa, manhua, webtoons, séries, dramas, films et jeux, avec une alerte le jour de la sortie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
+  /* Direction (unslop by @heydamir, CC BY 4.0): TSUGI tracks what comes out next. Character: exact,
+     nocturnal, editorial, like a release programme. Ink ramp, one accent (the app's vermillion),
+     the richness lives in the real posters and the "J-12" countdown, not in the chrome. */
   :root {
-    --bg: #08080c;
-    --bg-1: #0e0e15;
-    --bg-2: #14141d;
-    --glass: rgba(255,255,255,0.04);
-    --glass-hover: rgba(255,255,255,0.07);
-    --border: rgba(255,255,255,0.09);
-    --border-strong: rgba(255,255,255,0.16);
-    --ink: #f6f6f9;
-    --ink-dim: #a7a7b8;
-    --ink-faint: #6b6b7c;
-    --brand: #ff5a3c;
-    --brand-2: #ffb23c;
-    --radius: 20px;
-    --radius-sm: 12px;
-    --font-display: 'Space Grotesk', 'Hiragino Sans', sans-serif;
-    --font-body: 'Inter', 'Hiragino Sans', sans-serif;
-
-    --c-anime: #a78bfa;   --c-anime-bg: rgba(167,139,250,0.12);
-    --c-manga: #fbbf24;   --c-manga-bg: rgba(251,191,36,0.12);
-    --c-manhwa: #f472b6;  --c-manhwa-bg: rgba(244,114,182,0.12);
-    --c-manhua: #fb7185;  --c-manhua-bg: rgba(251,113,133,0.12);
-    --c-webtoon: #22d3ee; --c-webtoon-bg: rgba(34,211,238,0.12);
-    --c-series: #60a5fa;  --c-series-bg: rgba(96,165,250,0.12);
-    --c-drama: #fb923c;   --c-drama-bg: rgba(251,146,60,0.12);
-    --c-movie: #f87171;   --c-movie-bg: rgba(248,113,113,0.12);
-    --c-game: #4ade80;    --c-game-bg: rgba(74,222,128,0.12);
+    --bg-0: #07080d;
+    --bg: #0b0d14;
+    --bg-1: #11141c;
+    --bg-2: #1a1e28;
+    --line: rgba(238,240,245,0.08);
+    --line-strong: rgba(238,240,245,0.16);
+    --ink: #eef0f5;
+    --ink-dim: #a3a9b8;
+    --ink-faint: #7a8296;
+    --accent: #e2492d;
+    --font-body: 'Instrument Sans', system-ui, sans-serif;
+    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Kept for markup that still names them: every category now reads in the same neutral voice. */
+    --tile-c: var(--ink-dim);
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
-    font-family: var(--font-body); line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    font-family: var(--font-body); font-size: 15px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
   }
   img { max-width: 100%; display: block; }
   a { color: inherit; text-decoration: none; }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  h1, h2, h3 { margin: 0; font-weight: 500; }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
   p { margin: 0; }
-
-  /* background texture: soft radial glows, fixed so they don't repeat per section */
-  body::before {
-    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(680px 460px at 12% -6%, rgba(255,90,60,0.16), transparent 60%),
-      radial-gradient(620px 480px at 96% 18%, rgba(167,139,250,0.12), transparent 60%),
-      radial-gradient(700px 520px at 90% 92%, rgba(74,222,128,0.08), transparent 60%);
-  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
   /* ---------- i18n via CSS radio buttons, no JS ---------- */
   input[name="lang"] { position: absolute; opacity: 0; pointer-events: none; }
@@ -76,270 +62,270 @@
   #lang-nl:checked ~ footer .lang-panel-nl { display: flex !important; }
   #lang-nl:checked ~ main .lang-panel-nl { display: block !important; }
 
-  .lang-switch { display: flex; gap: 2px; padding: 3px; background: var(--glass); border: 1px solid var(--border); border-radius: 999px; }
-  .lang-switch label { padding: 6px 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; border-radius: 999px; cursor: pointer; color: var(--ink-faint); transition: color .2s, background .2s; }
-  .lang-switch label:hover { color: var(--ink); }
-  #lang-fr:checked ~ header .lang-switch label[for="lang-fr"],
-  #lang-en:checked ~ header .lang-switch label[for="lang-en"],
-  #lang-nl:checked ~ header .lang-switch label[for="lang-nl"] { background: var(--ink); color: #08080c; }
-
   /* ---------- header ---------- */
   .site-nav {
-    position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 28px;
-    padding: 14px 32px; background: rgba(8,8,12,0.72); backdrop-filter: blur(16px) saturate(140%);
-    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 32px;
+    height: 60px; padding: 0 32px; background: rgba(11,13,20,0.92); border-bottom: 1px solid var(--line);
   }
-  .brand { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 19px; margin-right: 8px; }
-  .brand .glyph { color: var(--brand); }
-  .nav-links { display: none !important; gap: 22px; flex: 1; }
+  .brand { display: flex; align-items: baseline; gap: 8px; font-size: 17px; font-weight: 600; letter-spacing: 0.02em; }
+  .brand .glyph, .glyph { color: var(--accent); font-weight: 500; }
+  .nav-links { display: none !important; gap: 24px; flex: 1; }
   #lang-fr:checked ~ header .nav-links.lang-panel-fr,
   #lang-en:checked ~ header .nav-links.lang-panel-en,
   #lang-nl:checked ~ header .nav-links.lang-panel-nl { display: flex !important; }
-  .nav-links a { font-size: 14px; color: var(--ink-dim); font-weight: 500; }
+  .nav-links a { font-size: 14px; color: var(--ink-dim); transition: color 160ms var(--ease); }
   .nav-links a:hover { color: var(--ink); }
-  .nav-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+  .nav-right { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+  .lang-switch { display: flex; gap: 4px; }
+  .lang-switch a, .lang-switch label {
+    font-family: var(--font-mono); font-size: 12px; padding: 4px 6px; border-radius: 4px;
+    color: var(--ink-faint); cursor: pointer; transition: color 160ms var(--ease);
+  }
+  .lang-switch a:hover, .lang-switch label:hover { color: var(--ink); }
+  .lang-switch a.active { color: var(--ink); box-shadow: inset 0 -1px 0 var(--accent); border-radius: 0; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 22px; border-radius: 999px; font-size: 14px; font-weight: 700; border: 1px solid transparent; transition: transform .15s, box-shadow .15s, background .15s; white-space: nowrap; }
-  .btn:active { transform: scale(0.97); }
-  .btn-primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #100603; box-shadow: 0 8px 24px -8px rgba(255,90,60,0.55); }
-  .btn-primary:hover { box-shadow: 0 10px 30px -6px rgba(255,90,60,0.7); }
-  .btn-ghost { background: var(--glass); border-color: var(--border); color: var(--ink); }
-  .btn-ghost:hover { background: var(--glass-hover); border-color: var(--border-strong); }
-  .btn-play { background: var(--ink); color: #0a0a0f; padding: 9px 18px; font-size: 13px; }
-  .btn-soon { background: transparent; border: 1px dashed var(--border-strong); color: var(--ink-dim, var(--ink)); opacity: .8; cursor: default; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px;
+    border-radius: 8px; font-size: 14px; font-weight: 500; border: 1px solid transparent; white-space: nowrap;
+    transition: background-color 160ms var(--ease), border-color 160ms var(--ease), transform 120ms var(--ease);
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--ink); color: var(--bg); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4); }
+  .btn-primary:hover { background: #ffffff; }
+  .btn-ghost { background: var(--bg-1); border-color: var(--line-strong); color: var(--ink); }
+  .btn-ghost:hover { background: var(--bg-2); }
+  .btn-play { height: 32px; padding: 0 12px; font-size: 13px; background: var(--bg-1); border-color: var(--line-strong); color: var(--ink); }
+  .btn-play:hover { background: var(--bg-2); }
+  .btn-soon { display: none; }
 
-  main { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
-  section { padding: 96px 0; border-top: 1px solid var(--border); }
+  main { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 96px 0; border-top: 1px solid var(--line); }
 
   /* ---------- hero ---------- */
-  /* display is set only through the checked-language rules below (same specificity + !important as
-     the base .lang-panel hide rule means whichever comes later in the file wins — a plain ".hero {
-     display: grid !important }" here silently overrode the hide rule and showed all 3 languages
-     stacked at once, regardless of which one was selected). */
-  .hero { border-top: none; padding-top: 64px; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+  /* display only through the checked-language rules: a plain ".hero { display: grid }" of the same
+     specificity would beat the hide rule and show the three languages stacked. */
+  .hero { border-top: none; padding: 80px 0 96px; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
   #lang-fr:checked ~ main .hero.lang-panel-fr,
   #lang-en:checked ~ main .hero.lang-panel-en,
   #lang-nl:checked ~ main .hero.lang-panel-nl { display: grid !important; }
-  .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-dim); margin: 0 0 18px; }
-  .kicker .glyph { color: var(--brand); font-family: var(--font-display); }
-  .hero h1 { font-size: clamp(38px, 5vw, 58px); line-height: 1.05; }
-  .hero h1 .grad { background: linear-gradient(100deg, var(--brand) 10%, var(--brand-2) 55%, var(--c-anime) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero-body { margin-top: 22px; font-size: 17px; color: var(--ink-dim); max-width: 46ch; }
+  .hero h1 { font-size: clamp(44px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.02em; }
+  .hero h1 .second { color: var(--ink-dim); }
+  .hero-body { margin-top: 24px; font-size: 18px; line-height: 1.6; color: var(--ink-dim); max-width: 36rem; }
   .hero-cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
-  .social-proof { display: flex; align-items: center; gap: 12px; margin-top: 36px; font-size: 13px; color: var(--ink-faint); }
-  .avatars { display: flex; }
-  .avatars span { width: 26px; height: 26px; border-radius: 50%; margin-left: -8px; border: 2px solid var(--bg); background: linear-gradient(135deg, var(--c-anime), var(--c-movie)); }
-  .avatars span:first-child { margin-left: 0; background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
-  .avatars span:nth-child(2) { background: linear-gradient(135deg, var(--c-game), var(--c-webtoon)); }
+  .hero-note { margin-top: 16px; font-size: 13px; color: var(--ink-faint); }
 
-  .hero-art { position: relative; height: 480px; }
-  .hero-art .phone { position: absolute; width: 220px; border-radius: 28px; border: 1px solid var(--border-strong); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6); }
-  .phone-a { top: 0; left: 90px; z-index: 3; }
-  .phone-b { top: 60px; left: 260px; z-index: 2; opacity: 0.9; transform: rotate(6deg); }
-  .phone-c { top: 20px; left: -60px; z-index: 1; opacity: 0.75; transform: rotate(-7deg); }
+  /* The moment: the real list of what comes out next, rebuilt every day by build.js. */
+  .programme { background: var(--bg-1); border: 1px solid var(--line); border-radius: 16px; padding: 8px; }
+  .programme-head { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 12px 8px; }
+  .programme-head h2 { font-family: var(--font-body); font-size: 14px; font-weight: 500; }
+  .programme-head span { font-size: 12px; color: var(--ink-faint); }
+  .prog-row {
+    display: grid; grid-template-columns: 56px 40px 1fr auto; gap: 12px; align-items: center;
+    padding: 8px 12px; border-radius: 8px; transition: background-color 160ms var(--ease);
+  }
+  .prog-row:hover { background: var(--bg-2); }
+  .prog-row + .prog-row { box-shadow: inset 0 1px 0 var(--line); }
+  .prog-row:hover + .prog-row, .prog-row:hover { box-shadow: none; }
+  .prog-date { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-dim); }
+  .prog-date b { display: block; font-size: 18px; line-height: 22px; font-weight: 500; color: var(--ink); }
+  .prog-row img, .prog-row .prog-fallback { width: 40px; height: 60px; object-fit: cover; border-radius: 4px; background: var(--bg-2); }
+  .prog-title { min-width: 0; }
+  .prog-title strong { display: block; font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prog-title span { font-size: 12px; color: var(--ink-faint); }
+  /* Signature: the release-calendar countdown */
+  .cd { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; }
 
   /* ---------- section heads ---------- */
   .section-head { max-width: 640px; margin-bottom: 48px; }
-  .section-head h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12; margin-top: 10px; }
-  .section-body { margin-top: 16px; color: var(--ink-dim); font-size: 16px; }
+  .kicker { font-size: 13px; color: var(--ink-faint); margin-bottom: 12px; }
+  .section-head h2 { font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; }
+  .section-body { margin-top: 16px; color: var(--ink-dim); font-size: 16px; max-width: 36rem; }
 
-  /* ---------- category bento ---------- */
-  .cat-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  /* ---------- category tiles ---------- */
+  .cat-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .cat-tile {
-    position: relative; display: flex; flex-direction: column; min-height: 220px; padding: 22px; border-radius: var(--radius-sm);
-    background: linear-gradient(135deg, var(--tile-bg), transparent 65%), var(--glass); border: 1px solid var(--border); overflow: hidden;
-    transition: transform .2s, border-color .2s, background .2s;
+    position: relative; display: flex; flex-direction: column; min-height: 216px; padding: 20px;
+    border-radius: 12px; background: var(--bg-1); border: 1px solid var(--line); overflow: hidden;
+    transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
   }
-  .cat-tile:hover { transform: translateY(-3px); border-color: var(--border-strong); background: var(--glass-hover); }
-  .cat-tile::before { content: ''; position: absolute; inset: 0; opacity: 0; background: var(--tile-bg); transition: opacity .2s; }
-  .cat-tile:hover::before { opacity: 1; }
-  .cat-tile > * { position: relative; }
-  .cat-tile .cat-num { font-family: var(--font-display); font-size: 12px; color: var(--tile-c); font-weight: 700; }
-  .cat-tile h3 { font-size: 19px; margin: 10px 0 6px; }
-  .cat-tile p { font-size: 13.5px; color: var(--ink-dim); }
-  .cat-tile h3, .cat-tile p { max-width: 58%; }
-  .cat-tile:hover { border-color: var(--tile-c); }
-  .tile-foot { margin-top: auto; padding-top: 18px; display: flex; flex-direction: column; gap: 2px; }
-  .tile-count { font-size: 12px; color: var(--ink-faint); }
-  .tile-more { font-size: 13px; font-weight: 700; color: var(--tile-c); }
-  /* three real covers of the category, fanned out (filled by build.js) */
-  .tile-covers { position: absolute; right: 18px; bottom: 18px; width: 150px; height: 140px; }
-  .tile-covers img { position: absolute; bottom: 0; width: 72px; aspect-ratio: 2/3; object-fit: cover; border-radius: 8px;
-    border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 10px 24px -8px rgba(0,0,0,0.7); transition: transform .25s; }
-  .tile-covers img:nth-child(1) { right: 64px; transform: rotate(-10deg); }
-  .tile-covers img:nth-child(2) { right: 34px; transform: rotate(-2deg) translateY(-8px); z-index: 1; }
-  .tile-covers img:nth-child(3) { right: 0; transform: rotate(8deg); z-index: 2; }
-  .cat-tile:hover .tile-covers img:nth-child(1) { transform: rotate(-14deg) translateX(-6px); }
-  .cat-tile:hover .tile-covers img:nth-child(3) { transform: rotate(12deg) translateX(6px); }
+  .cat-tile:hover { border-color: var(--line-strong); background: var(--bg-2); }
+  .cat-num { font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+  .cat-tile h3 { font-size: 20px; margin: 8px 0 4px; }
+  .cat-tile p { font-size: 14px; color: var(--ink-dim); }
+  .cat-tile h3, .cat-tile p { max-width: 56%; }
+  .tile-foot { margin-top: auto; padding-top: 16px; display: flex; flex-direction: column; gap: 4px; }
+  .tile-count { font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+  .tile-more { font-size: 13px; color: var(--ink); }
+  /* three real covers of the category, fanned (filled by build.js) */
+  .tile-covers { position: absolute; right: 20px; bottom: 20px; width: 148px; height: 136px; }
+  .tile-covers img { position: absolute; bottom: 0; width: 72px; aspect-ratio: 2/3; object-fit: cover; border-radius: 6px;
+    border: 1px solid var(--line-strong); box-shadow: 0 8px 20px -8px rgba(0,0,0,0.7); transition: transform 300ms var(--ease); }
+  .tile-covers img:nth-child(1) { right: 64px; transform: rotate(-8deg); }
+  .tile-covers img:nth-child(2) { right: 32px; transform: rotate(-2deg) translateY(-8px); z-index: 1; }
+  .tile-covers img:nth-child(3) { right: 0; transform: rotate(6deg); z-index: 2; }
+  .cat-tile:hover .tile-covers img:nth-child(1) { transform: rotate(-10deg) translateX(-4px); }
+  .cat-tile:hover .tile-covers img:nth-child(3) { transform: rotate(8deg) translateX(4px); }
 
-  .hue-anime { --tile-c: var(--c-anime); --tile-bg: var(--c-anime-bg); }
-  .hue-manga { --tile-c: var(--c-manga); --tile-bg: var(--c-manga-bg); }
-  .hue-manhwa { --tile-c: var(--c-manhwa); --tile-bg: var(--c-manhwa-bg); }
-  .hue-manhua { --tile-c: var(--c-manhua); --tile-bg: var(--c-manhua-bg); }
-  .hue-webtoon { --tile-c: var(--c-webtoon); --tile-bg: var(--c-webtoon-bg); }
-  .hue-series { --tile-c: var(--c-series); --tile-bg: var(--c-series-bg); }
-  .hue-drama { --tile-c: var(--c-drama); --tile-bg: var(--c-drama-bg); }
-  .hue-movie { --tile-c: var(--c-movie); --tile-bg: var(--c-movie-bg); }
-  .hue-game { --tile-c: var(--c-game); --tile-bg: var(--c-game-bg); }
-
-  /* ---------- upcoming strips (build.js injects .cat-card.dynamic into .cat-grid) ---------- */
-  .cat-strips { margin-top: 64px; display: flex; flex-direction: column; gap: 40px; }
-  .cat-strip-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-  .cat-strip-head .cat-num { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--tile-c); }
-  .cat-strip-head h3 { font-size: 20px; }
-  .cat-strip-head .pill { margin-left: auto; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tile-c); background: var(--tile-bg); padding: 5px 12px; border-radius: 999px; }
-  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; min-height: 4px; }
+  /* ---------- upcoming strips (build.js injects .cat-card.dynamic) ---------- */
+  .cat-strips { margin-top: 80px; display: flex; flex-direction: column; gap: 48px; }
+  .cat-strip-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  .cat-strip-head h3, .cat-strip-head h1 { font-size: 20px; font-family: var(--font-body); font-weight: 500; }
+  .cat-strip-head .pill { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+  .see-more { font-size: 13px; color: var(--ink); white-space: nowrap; transition: color 160ms var(--ease); }
+  .see-more:hover { color: var(--accent); }
+  .cat-strip-head .pill + .see-more { margin-left: 8px; }
+  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .cat-grid:empty { display: none; }
-  .see-more { font-size: 13px; font-weight: 700; color: var(--tile-c, var(--brand)); white-space: nowrap; }
-  .see-more:hover { text-decoration: underline; }
-  .cat-strip-head .pill + .see-more { margin-left: 4px; }
-  /* "Voir plus" page: 10 per page = 2 rows of 5 */
-  .cat-page { padding-top: 110px; max-width: 1200px; margin: 0 auto; }
-  .cat-page .cat-strip-head h1 { font-size: 28px; }
-  .cp-back { display: inline-block; margin-bottom: 18px; }
-  .page-grid { grid-template-columns: repeat(5, 1fr); }
-  .pager { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 32px 0 60px; color: var(--ink-dim); font-size: 14px; }
-  .pager .btn:disabled { opacity: .35; cursor: default; }
-  .pager .btn.disabled { opacity: .35; cursor: default; pointer-events: none; }
-  .kind-chip { text-decoration: none; display: inline-block; }
-  .cp-empty { color: var(--ink-dim); text-align: center; padding: 40px 0; }
-  .kind-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-  .kind-chips[hidden] { display: none; }
-  .kind-chip { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px; cursor: pointer;
-    background: var(--glass); border: 1px solid var(--border); color: var(--ink-dim); }
-  .kind-chip.active { background: var(--tile-c, var(--brand)); border-color: transparent; color: #0a0a0f; }
-  a.cat-card { display: block; color: inherit; text-decoration: none; }
-  /* detail page */
-  .fiche-body { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 40px; align-items: start; }
-  .fiche-body[hidden] { display: none; }
-  .fiche-poster img, .fiche-poster .cat-card-fallback { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 16px; border: 1px solid var(--border); }
-  .fiche-info .pill { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tile-c); background: var(--tile-bg); padding: 5px 12px; border-radius: 999px; }
-  .fiche-info h1 { font-size: clamp(28px, 4vw, 44px); margin: 14px 0 8px; line-height: 1.1; }
-  .fiche-info .release-date { color: var(--tile-c, var(--brand)); font-weight: 700; font-size: 15px; }
-  .fiche-h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); margin: 28px 0 10px; }
-  .fiche-blurb { color: var(--ink-dim); line-height: 1.7; font-size: 15.5px; white-space: pre-line; max-width: 70ch; }
-  .fiche-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-  .fiche-note { font-size: 13px; color: var(--ink-faint); margin: -4px 0 14px; }
-  .world-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-  .world-box { background: var(--glass); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
-  .world-box h3 { font-size: 13px; color: var(--tile-c, var(--brand)); margin-bottom: 8px; }
-  .world-row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; font-size: 13.5px; padding: 5px 0; border-top: 1px solid var(--border); }
-  .world-row:first-of-type { border-top: 0; }
-  .world-date { color: var(--ink-dim); font-variant-numeric: tabular-nums; }
-  .world-kind { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--glass-hover); color: var(--ink-dim); }
-  .world-kind.streaming { color: #7dd3fc; background: rgba(125,211,252,0.12); }
-  .world-kind.cinema { color: #fca5a5; background: rgba(252,165,165,0.12); }
-  @media (max-width: 760px) { .fiche-body { grid-template-columns: 1fr; gap: 24px; } .fiche-poster { max-width: 260px; } }
-  .lang-switch a { padding: 6px 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; border-radius: 999px; color: var(--ink-faint); transition: color .2s, background .2s; }
-  .lang-switch a:hover { color: var(--ink); }
-  .lang-switch a.active { background: var(--ink); color: #08080c; }
+  a.cat-card { display: block; color: inherit; }
   .cat-card {
-    background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius-sm);
-    padding: 14px; transition: transform .2s, border-color .2s;
+    background: var(--bg-1); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+    transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
   }
-  .cat-card:hover { transform: translateY(-3px); border-color: var(--tile-c, var(--border-strong)); }
-  .cat-card .idx { font-family: var(--font-display); font-size: 11px; color: var(--ink-faint); }
-  .cat-card h3 { font-size: 15px; margin: 8px 0 8px; line-height: 1.25; min-height: 38px; }
-  .cat-card img { width: 100%; border-radius: 10px; aspect-ratio: 2/3; object-fit: cover; }
+  .cat-card:hover { border-color: var(--line-strong); background: var(--bg-2); }
+  .cat-card .idx { display: none; }
+  .cat-card img, .cat-card-fallback { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 6px; }
   .cat-card-fallback {
-    width: 100%; aspect-ratio: 2/3; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--tile-c, var(--ink-faint));
-    background: var(--tile-bg, var(--glass));
+    display: flex; align-items: center; justify-content: center; background: var(--bg-2);
+    font-family: var(--font-display); font-size: 40px; color: var(--ink-faint);
   }
-  .cat-card .release-date { font-size: 12px; color: var(--tile-c, var(--brand)); font-weight: 600; margin-top: 8px; }
-  .cat-card .blurb { font-size: 12.5px; color: var(--ink-faint); margin-top: 6px; line-height: 1.4; }
+  .cat-card h3 { font-size: 14px; font-weight: 500; line-height: 20px; margin: 12px 0 4px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cat-card .release-date { font-size: 12px; line-height: 16px; color: var(--ink-faint); }
+  .cat-card .release-date .cd { margin-right: 8px; }
+  .cat-card .blurb { display: none; }
+  /* the card's poster comes first in the reading order */
+  .cat-card { display: flex !important; flex-direction: column; }
+  .cat-card img, .cat-card .cat-card-fallback { order: -1; }
+
+  /* ---------- category page ---------- */
+  .cat-page { padding: 96px 0 0; max-width: 1200px; margin: 0 auto; border-top: none; }
+  .cat-page .cat-strip-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 44px; }
+  .cp-back { display: inline-block; margin-bottom: 24px; color: var(--ink-dim); }
+  .page-grid { grid-template-columns: repeat(5, 1fr); }
+  .kind-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .kind-chips[hidden] { display: none; }
+  .kind-chip {
+    display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; font-size: 13px;
+    background: var(--bg-1); border: 1px solid var(--line); color: var(--ink-dim);
+    transition: border-color 160ms var(--ease), color 160ms var(--ease);
+  }
+  .kind-chip:hover { color: var(--ink); border-color: var(--line-strong); }
+  .kind-chip.active { color: var(--ink); border-color: var(--ink); }
+  .pager { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 48px 0 64px; color: var(--ink-dim); font-size: 13px; }
+  .pager .btn.disabled { opacity: 0.35; pointer-events: none; }
+  .cp-empty { color: var(--ink-dim); text-align: center; padding: 48px 0; }
+
+  /* ---------- detail page ---------- */
+  .fiche-body { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 48px; align-items: start; }
+  .fiche-poster img, .fiche-poster .cat-card-fallback { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
+  .fiche-info .pill { font-size: 13px; color: var(--ink-faint); }
+  .fiche-info h1 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1.05; margin: 8px 0 12px; }
+  .fiche-info .release-date { font-size: 15px; color: var(--ink-dim); }
+  .fiche-h2 { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--ink-faint); margin: 32px 0 8px; }
+  .fiche-blurb { color: var(--ink-dim); font-size: 16px; line-height: 1.7; white-space: pre-line; max-width: 68ch; }
+  .fiche-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+  .fiche-note { font-size: 13px; color: var(--ink-faint); margin-bottom: 16px; }
+  /* a <section> inside the detail page: not one of the page's big sections */
+  .fiche-world { padding: 0; border-top: none; margin-top: 32px; }
+  .world-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 12px; }
+  .world-box { background: var(--bg-1); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  .world-box h3 { font-size: 13px; color: var(--ink-faint); margin-bottom: 4px; }
+  .world-row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "c d" "k d"; column-gap: 12px; align-items: center; font-size: 14px; padding: 8px 0; box-shadow: inset 0 1px 0 var(--line); }
+  .world-row > span:first-child { grid-area: c; }
+  .world-row .world-kind { grid-area: k; }
+  .world-row .world-date { grid-area: d; white-space: nowrap; }
+  .world-row:first-of-type { box-shadow: none; }
+  .world-date { font-family: var(--font-mono); font-size: 12px; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+  .world-kind { font-size: 12px; color: var(--ink-faint); }
 
   /* ---------- features ---------- */
-  .feat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .feat-card { grid-column: span 2; background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 26px; transition: border-color .2s, background .2s; }
-  .feat-card:hover { border-color: var(--border-strong); background: var(--glass-hover); }
-  .feat-card .num { font-family: var(--font-display); font-size: 13px; color: var(--brand); font-weight: 700; margin-bottom: 12px; }
-  .feat-card h3 { font-size: 19px; margin-bottom: 8px; }
-  .feat-card p { font-size: 14px; color: var(--ink-dim); }
-  .feat-wide { grid-column: span 4; background: linear-gradient(120deg, rgba(255,90,60,0.10), rgba(167,139,250,0.10)); }
+  .feat-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .feat-grid { display: flex; flex-direction: column; }
+  .feat-card { display: grid; grid-template-columns: 40px 1fr; gap: 4px 16px; padding: 20px 0; box-shadow: inset 0 1px 0 var(--line); }
+  .feat-card:first-child { box-shadow: none; padding-top: 0; }
+  .feat-card .num { grid-row: span 2; font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); padding-top: 4px; }
+  .feat-card h3 { font-size: 16px; }
+  .feat-card p { font-size: 14px; color: var(--ink-dim); max-width: 46ch; }
+  .feat-shots { position: relative; height: 520px; }
+  .feat-shots img { position: absolute; width: 220px; border-radius: 28px; border: 1px solid var(--line-strong); box-shadow: 0 24px 48px -24px rgba(0,0,0,0.7); }
+  .feat-shots img:nth-child(1) { top: 0; left: 50%; margin-left: -110px; z-index: 2; }
+  .feat-shots img:nth-child(2) { top: 48px; left: 50%; margin-left: 40px; opacity: 0.7; }
+  .feat-shots img:nth-child(3) { top: 48px; left: 50%; margin-left: -260px; opacity: 0.7; }
 
-  /* ---------- FAQ (native <details>, zero JS) ---------- */
+  /* ---------- FAQ (native <details>) ---------- */
   .faq-list { max-width: 760px; }
-  .faq-item { border-bottom: 1px solid var(--border); padding: 18px 4px; }
-  .faq-item summary {
-    cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
-    font-family: var(--font-display); font-size: 16px; font-weight: 500; color: var(--ink);
-  }
+  .faq-item { box-shadow: inset 0 -1px 0 var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 500; }
   .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item .chev { width: 20px; height: 20px; flex: none; position: relative; margin-left: 16px; }
-  .faq-item .chev::before, .faq-item .chev::after { content: ''; position: absolute; background: var(--ink-dim); border-radius: 2px; transition: transform .2s; }
-  .faq-item .chev::before { width: 12px; height: 2px; top: 9px; left: 4px; }
-  .faq-item .chev::after { width: 2px; height: 12px; top: 4px; left: 9px; }
-  .faq-item[open] .chev::after { transform: rotate(90deg) translate(0,0); opacity: 0; }
-  .faq-item p { margin-top: 14px; color: var(--ink-dim); font-size: 14.5px; max-width: 62ch; }
+  .faq-item .chev { width: 16px; height: 16px; flex: none; position: relative; margin-left: 16px; }
+  .faq-item .chev::before, .faq-item .chev::after { content: ''; position: absolute; background: var(--ink-faint); transition: transform 160ms var(--ease), opacity 160ms var(--ease); }
+  .faq-item .chev::before { width: 12px; height: 1.5px; top: 7px; left: 2px; }
+  .faq-item .chev::after { width: 1.5px; height: 12px; top: 2px; left: 7px; }
+  .faq-item[open] .chev::after { transform: rotate(90deg); opacity: 0; }
+  .faq-item p { margin-top: 12px; color: var(--ink-dim); font-size: 15px; max-width: 62ch; }
 
-  /* ---------- join / CTA ---------- */
-  .join { border-top: none; padding-top: 0; }
-  .join-card {
-    text-align: center; padding: 72px 40px; border-radius: 28px;
-    background: linear-gradient(145deg, var(--bg-2), var(--bg-1));
-    border: 1px solid var(--border-strong); position: relative; overflow: hidden;
-  }
-  .join-card::before { content: ''; position: absolute; inset: -40%; background: radial-gradient(closest-side, rgba(255,90,60,0.18), transparent); }
-  .join-card > * { position: relative; }
-  .join-card h2 { font-size: clamp(28px, 3.6vw, 42px); }
-  .join-card p { margin-top: 14px; color: var(--ink-dim); font-size: 16px; }
-  .join-card .hero-cta { justify-content: center; margin-top: 30px; }
+  /* ---------- join ---------- */
+  .join { padding: 96px 0 128px; }
+  .join-card { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .join-card h2 { font-size: clamp(32px, 3.6vw, 44px); }
+  .join-card p { margin-top: 8px; color: var(--ink-dim); font-size: 16px; }
+  .join-card .hero-cta { margin-top: 0; }
 
   /* ---------- footer ---------- */
-  footer { border-top: 1px solid var(--border); padding: 28px 32px; }
-  .foot-brand { display: none !important; max-width: 1240px; margin: 0 auto; align-items: center; gap: 18px; flex-wrap: wrap; color: var(--ink-faint); font-size: 13px; }
-  .foot-brand .glyph { color: var(--brand); font-family: var(--font-display); }
-  .foot-brand a { color: var(--ink-faint); }
+  footer { border-top: 1px solid var(--line); padding: 24px 32px; }
+  .foot-brand { display: none !important; max-width: 1200px; margin: 0 auto; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--ink-faint); font-size: 13px; }
+  .foot-brand a { color: var(--ink-faint); transition: color 160ms var(--ease); }
   .foot-brand a:hover { color: var(--ink); }
-  .foot-links { display: flex; gap: 18px; margin-left: auto; }
-  .last-updated { color: var(--ink-faint); }
+  .foot-links { display: flex; gap: 16px; margin-left: auto; }
+  .last-updated { font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
 
-  @media (max-width: 860px) {
-    .site-nav { padding: 12px 18px; gap: 14px; }
-    /* Same specificity as the rule that shows the active language's menu, or it wins and the
-       menu stays on one line with the buttons — the page was 759px wide on a 375px phone. */
+  /* ---------- 404 ---------- */
+  .notfound { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: 16px; border-top: none; }
+  .notfound h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; }
+  .notfound p { color: var(--ink-dim); max-width: 52ch; }
+  .notfound .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+  /* one entrance, short fade and rise */
+  [data-reveal] { animation: rise 400ms var(--ease) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { [data-reveal] { animation: none; } * { transition: none !important; } }
+
+  @media (max-width: 960px) {
+    .site-nav { padding: 0 16px; gap: 16px; }
+    /* same specificity as the rule showing the active language's menu, or it wins (page went 759px wide) */
     .nav-links, #lang-fr:checked ~ header .nav-links.lang-panel-fr,
     #lang-en:checked ~ header .nav-links.lang-panel-en, #lang-nl:checked ~ header .nav-links.lang-panel-nl { display: none !important; }
-    .nav-right { gap: 8px; }
-    .lang-switch label, .lang-switch a { padding: 5px 9px; }
-    .btn-play { padding: 8px 12px; font-size: 12px; }
-    .cat-page { padding-top: 88px; }
-    main { padding: 0 18px; }
+    main { padding: 0 16px; }
     section { padding: 64px 0; }
-    .hero { grid-template-columns: 1fr; padding-top: 32px; }
-    .hero-art { height: 320px; order: -1; }
-    .hero-art .phone { width: 160px; }
-    .phone-a { left: 60px; } .phone-b { left: 170px; top: 30px; } .phone-c { left: -20px; }
-    .cat-bento { grid-template-columns: 1fr; }
-    .cat-tile { min-height: 190px; }
-    .cat-grid { grid-template-columns: repeat(2, 1fr); }
-    .feat-grid { grid-template-columns: 1fr; }
-    .feat-card, .feat-wide { grid-column: span 1; }
-    .join-card { padding: 48px 24px; }
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 48px 0 64px; }
+    .cat-bento { grid-template-columns: 1fr 1fr; }
+    .cat-grid, .page-grid { grid-template-columns: repeat(3, 1fr); }
+    .feat-layout { grid-template-columns: 1fr; gap: 48px; }
+    .feat-shots { height: 440px; }
+    .cat-page { padding-top: 64px; }
   }
-  @media (max-width: 560px) {
-    /* Two cards per row: title, poster and date are enough; the summary only made them a wall of text. */
-    .cat-grid .blurb { display: none; }
-    .cat-card { padding: 10px; }
-    .cat-card h3 { font-size: 14px; min-height: 0; }
-    .page-grid { gap: 10px; }
-    .fiche-body { gap: 18px; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 40px; }
+    .hero-body { font-size: 16px; }
+    .cat-bento { grid-template-columns: 1fr; }
+    .cat-tile { min-height: 184px; }
+    .cat-grid, .page-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .fiche-body { grid-template-columns: 1fr; gap: 24px; }
     .fiche-poster { max-width: 220px; }
+    .feat-shots { height: 380px; }
+    .feat-shots img { width: 170px; border-radius: 22px; }
+    .feat-shots img:nth-child(1) { margin-left: -85px; }
+    .feat-shots img:nth-child(2) { margin-left: 0; }
+    .feat-shots img:nth-child(3) { margin-left: -170px; }
+    .cat-page .cat-strip-head h1 { font-size: 32px; }
+    .join-card { flex-direction: column; align-items: flex-start; }
+    .prog-row { grid-template-columns: 48px 36px 1fr auto; gap: 8px; padding: 8px; }
+    .prog-row img, .prog-row .prog-fallback { width: 36px; height: 54px; }
   }
   @media (max-width: 420px) {
-    /* The hero already has the Google Play button: on the smallest phones the header keeps logo + language. */
+    /* the hero keeps the Google Play button: on the smallest phones the header is logo + language */
     .site-nav .btn-play { display: none; }
   }
-
-  [data-reveal] { animation: rise .5s ease both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-  /* 404 */
-  .notfound { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-top: 100px; }
-  .notfound h1 { font-size: clamp(30px, 6vw, 48px); }
-  .notfound p { color: var(--ink-dim); max-width: 52ch; }
-  .notfound .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 
 </style>
 </head>
@@ -382,135 +368,225 @@
 
   <section class="hero lang-panel lang-panel-fr">
     <div class="hero-copy">
-      <p class="kicker"><span class="glyph">次</span> TSUGI — ce qui arrive</p>
-      <h1>Tout ce que vous suivez.<br><span class="grad">Un seul endroit.</span></h1>
-      <p class="hero-body">Animes, mangas, manhwas, manhuas, webtoons, séries, dramas, films et jeux vidéo — une seule bibliothèque, des alertes de sortie, et une synchronisation entre tous vos appareils.</p>
+      <h1>Toutes vos prochaines sorties,<br><span class="second">dans une seule liste</span></h1>
+      <p class="hero-body">Anime, manga, manhwa, manhua, webtoons, séries, dramas, films et jeux. TSUGI montre ce qui sort et quand, et vous prévient le jour de la sortie.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.tsugi.android">Voir sur Google Play</a>
-        <span class="btn btn-soon" aria-disabled="true">App Store — bientôt</span>
         <a class="btn btn-ghost" href="#categories-fr">Voir les catégories</a>
       </div>
-      <div class="social-proof">
-        <div class="avatars" aria-hidden="true"><span></span><span></span><span></span></div>
-        <span>9 catégories, une seule app</span>
-      </div>
+      <p class="hero-note">Gratuit sur Android · App Store bientôt</p>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <img class="phone phone-a" src="/img/shot-feed.png" alt="" loading="eager">
-      <img class="phone phone-b" src="/img/shot-calendrier.png" alt="" loading="eager">
-      <img class="phone phone-c" src="/img/shot-maliste.png" alt="" loading="eager">
+    <div class="programme" data-reveal="">
+      <div class="programme-head"><h2>Prochaines sorties</h2><span>mis à jour chaque jour</span></div>
+      <div class="prog-list" data-proglang="fr">
+        <a class="prog-row" href="/films/ray-gunn/">
+          <span class="prog-date"><b>18</b>déc</span>
+          <img src="https://image.tmdb.org/t/p/w342/9GWsDvRLsva2JlshagTVEs5HgRi.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>Ray Gunn</strong><span>Film · Netflix</span></span>
+          <span class="cd">J-0</span>
+        </a>
+        <a class="prog-row" href="/films/aucun-autre-choix/">
+          <span class="prog-date"><b>20</b>déc</span>
+          <img src="https://image.tmdb.org/t/p/w342/qLaTBpiG8morQgU7kHLcrCKDZkA.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>Aucun autre choix</strong><span>Film · Canal+</span></span>
+          <span class="cd">J-2</span>
+        </a>
+        <a class="prog-row" href="/dramas/yes-no-or-maybe/">
+          <span class="prog-date"><b>18</b>janv</span>
+          <img src="https://image.tmdb.org/t/p/w342/xJhN5FAmLr4iCBFChPtdMk9IIKa.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>Yes, No, or Maybe?</strong><span>Drama · Série</span></span>
+          <span class="cd">J-31</span>
+        </a>
+        <a class="prog-row" href="/anime/sakamoto-days-season-2/">
+          <span class="prog-date"><b>19</b>janv</span>
+          <img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204363-MtBgHE8uhEpJ.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>SAKAMOTO DAYS Season 2</strong><span>Anime</span></span>
+          <span class="cd">J-32</span>
+        </a>
+        <a class="prog-row" href="/dramas/drama-345557/">
+          <span class="prog-date"><b>19</b>janv</span>
+          <img src="https://image.tmdb.org/t/p/w342/dhIpazBLKOgrDJ6ZNkjWhevk4Uk.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>デンジャラス</strong><span>Drama · Série</span></span>
+          <span class="cd">J-32</span>
+        </a>
+        <a class="prog-row" href="/series/bloodaxe/">
+          <span class="prog-date"><b>20</b>janv</span>
+          <img src="https://image.tmdb.org/t/p/w342/UWmlJdJ32eOr1eNx05qbXznlMd.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>Bloodaxe</strong><span>Série</span></span>
+          <span class="cd">J-33</span>
+        </a></div>
     </div>
   </section>
   <section class="hero lang-panel lang-panel-en">
     <div class="hero-copy">
-      <p class="kicker"><span class="glyph">次</span> TSUGI — what's coming</p>
-      <h1>Everything you follow.<br><span class="grad">One place.</span></h1>
-      <p class="hero-body">Anime, manga, manhwa, manhua, webtoons, series, dramas, movies and video games — one library, release alerts, and sync across all your devices.</p>
+      <h1>Every release you're waiting for,<br><span class="second">in one list</span></h1>
+      <p class="hero-body">Anime, manga, manhwa, manhua, webtoons, series, dramas, movies and games. TSUGI shows what comes out and when, and tells you on release day.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.tsugi.android">Get it on Google Play</a>
-        <span class="btn btn-soon" aria-disabled="true">App Store — coming soon</span>
         <a class="btn btn-ghost" href="#categories-en">View categories</a>
       </div>
-      <div class="social-proof">
-        <div class="avatars" aria-hidden="true"><span></span><span></span><span></span></div>
-        <span>9 categories, one app</span>
-      </div>
+      <p class="hero-note">Free on Android · App Store coming soon</p>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <img class="phone phone-a" src="/img/shot-feed.png" alt="" loading="eager">
-      <img class="phone phone-b" src="/img/shot-calendrier.png" alt="" loading="eager">
-      <img class="phone phone-c" src="/img/shot-maliste.png" alt="" loading="eager">
+    <div class="programme" data-reveal="">
+      <div class="programme-head"><h2>Coming up</h2><span>updated daily</span></div>
+      <div class="prog-list" data-proglang="en">
+        <a class="prog-row" href="/en/films/ray-gunn/">
+          <span class="prog-date"><b>18</b>Dec</span>
+          <img src="https://image.tmdb.org/t/p/w342/9GWsDvRLsva2JlshagTVEs5HgRi.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>Ray Gunn</strong><span>Movie · Netflix</span></span>
+          <span class="cd">D-0</span>
+        </a>
+        <a class="prog-row" href="/en/films/aucun-autre-choix/">
+          <span class="prog-date"><b>20</b>Dec</span>
+          <img src="https://image.tmdb.org/t/p/w342/qLaTBpiG8morQgU7kHLcrCKDZkA.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>Aucun autre choix</strong><span>Movie · Canal+</span></span>
+          <span class="cd">D-2</span>
+        </a>
+        <a class="prog-row" href="/en/dramas/yes-no-or-maybe/">
+          <span class="prog-date"><b>18</b>Jan</span>
+          <img src="https://image.tmdb.org/t/p/w342/xJhN5FAmLr4iCBFChPtdMk9IIKa.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>Yes, No, or Maybe?</strong><span>Drama · Series</span></span>
+          <span class="cd">D-31</span>
+        </a>
+        <a class="prog-row" href="/en/anime/sakamoto-days-season-2/">
+          <span class="prog-date"><b>19</b>Jan</span>
+          <img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204363-MtBgHE8uhEpJ.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>SAKAMOTO DAYS Season 2</strong><span>Anime</span></span>
+          <span class="cd">D-32</span>
+        </a>
+        <a class="prog-row" href="/en/dramas/drama-345557/">
+          <span class="prog-date"><b>19</b>Jan</span>
+          <img src="https://image.tmdb.org/t/p/w342/dhIpazBLKOgrDJ6ZNkjWhevk4Uk.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>デンジャラス</strong><span>Drama · Series</span></span>
+          <span class="cd">D-32</span>
+        </a>
+        <a class="prog-row" href="/en/series/bloodaxe/">
+          <span class="prog-date"><b>20</b>Jan</span>
+          <img src="https://image.tmdb.org/t/p/w342/UWmlJdJ32eOr1eNx05qbXznlMd.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>Bloodaxe</strong><span>Series</span></span>
+          <span class="cd">D-33</span>
+        </a></div>
     </div>
   </section>
   <section class="hero lang-panel lang-panel-nl">
     <div class="hero-copy">
-      <p class="kicker"><span class="glyph">次</span> TSUGI — wat eraan komt</p>
-      <h1>Alles wat je volgt.<br><span class="grad">Eén plek.</span></h1>
-      <p class="hero-body">Anime, manga, manhwa, manhua, webtoons, series, dramas, films en games — één bibliotheek, releasemeldingen, en synchronisatie op al je apparaten.</p>
+      <h1>Al je komende releases,<br><span class="second">in één lijst</span></h1>
+      <p class="hero-body">Anime, manga, manhwa, manhua, webtoons, series, dramas, films en games. TSUGI toont wat er uitkomt en wanneer, en laat het je weten op de dag zelf.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.tsugi.android">Verkrijgbaar via Google Play</a>
-        <span class="btn btn-soon" aria-disabled="true">App Store — binnenkort</span>
         <a class="btn btn-ghost" href="#categories">Bekijk categorieën</a>
       </div>
-      <div class="social-proof">
-        <div class="avatars" aria-hidden="true"><span></span><span></span><span></span></div>
-        <span>9 categorieën, één app</span>
-      </div>
+      <p class="hero-note">Gratis op Android · App Store binnenkort</p>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <img class="phone phone-a" src="/img/shot-feed.png" alt="" loading="eager">
-      <img class="phone phone-b" src="/img/shot-calendrier.png" alt="" loading="eager">
-      <img class="phone phone-c" src="/img/shot-maliste.png" alt="" loading="eager">
+    <div class="programme" data-reveal="">
+      <div class="programme-head"><h2>Binnenkort</h2><span>dagelijks bijgewerkt</span></div>
+      <div class="prog-list" data-proglang="nl">
+        <a class="prog-row" href="/nl/films/ray-gunn/">
+          <span class="prog-date"><b>18</b>dec</span>
+          <img src="https://image.tmdb.org/t/p/w342/9GWsDvRLsva2JlshagTVEs5HgRi.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>Ray Gunn</strong><span>Film · Netflix</span></span>
+          <span class="cd">D-0</span>
+        </a>
+        <a class="prog-row" href="/nl/films/aucun-autre-choix/">
+          <span class="prog-date"><b>20</b>dec</span>
+          <img src="https://image.tmdb.org/t/p/w342/qLaTBpiG8morQgU7kHLcrCKDZkA.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>Aucun autre choix</strong><span>Film · Canal+</span></span>
+          <span class="cd">D-2</span>
+        </a>
+        <a class="prog-row" href="/nl/dramas/yes-no-or-maybe/">
+          <span class="prog-date"><b>18</b>jan</span>
+          <img src="https://image.tmdb.org/t/p/w342/xJhN5FAmLr4iCBFChPtdMk9IIKa.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>Yes, No, or Maybe?</strong><span>Drama · Serie</span></span>
+          <span class="cd">D-31</span>
+        </a>
+        <a class="prog-row" href="/nl/anime/sakamoto-days-season-2/">
+          <span class="prog-date"><b>19</b>jan</span>
+          <img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204363-MtBgHE8uhEpJ.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>SAKAMOTO DAYS Season 2</strong><span>Anime</span></span>
+          <span class="cd">D-32</span>
+        </a>
+        <a class="prog-row" href="/nl/dramas/drama-345557/">
+          <span class="prog-date"><b>19</b>jan</span>
+          <img src="https://image.tmdb.org/t/p/w342/dhIpazBLKOgrDJ6ZNkjWhevk4Uk.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>デンジャラス</strong><span>Drama · Serie</span></span>
+          <span class="cd">D-32</span>
+        </a>
+        <a class="prog-row" href="/nl/series/bloodaxe/">
+          <span class="prog-date"><b>20</b>jan</span>
+          <img src="https://image.tmdb.org/t/p/w342/UWmlJdJ32eOr1eNx05qbXznlMd.jpg" alt="" loading="lazy">
+          <span class="prog-title"><strong>Bloodaxe</strong><span>Serie</span></span>
+          <span class="cd">D-33</span>
+        </a></div>
     </div>
   </section>
 
   <section id="categories-fr" class="lang-panel lang-panel-fr">
     <div class="section-head">
-      <p class="kicker">Neuf mondes, un seul hub</p>
-      <h2>Arrêtez de jongler entre dix applications.</h2>
-      <p class="section-body">Chaque catégorie a son propre univers de fans — et sa propre app dédiée. TSUGI les réunit toutes, avec les mêmes outils de suivi partout.</p>
+      <p class="kicker">Catégories</p>
+      <h2>Neuf catégories, un seul calendrier</h2>
+      <p class="section-body">Chaque univers a ses sources et ses dates. TSUGI les rassemble et les suit avec les mêmes outils.</p>
     </div>
     <div class="cat-bento">
-        <a class="cat-tile hue-anime" href="/anime/" data-reveal="">
+        <a class="cat-tile" href="/anime/">
           <span class="cat-num">01</span>
           <h3>Anime</h3>
-          <p>Saisons, films et OAV suivis épisode par épisode.</p>
+          <p>Saisons, films et OAV, épisode par épisode</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="anime">50 titres</span><span class="tile-more">Voir plus →</span></span>
           <span class="tile-covers" data-tilekey="anime" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171952-BJFSnfUfmlc0.png" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209939-g2Njkml1rheG.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178031-XNWYP6Qf18bB.png" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-manga" href="/manga/" data-reveal="">
+        <a class="cat-tile" href="/manga/">
           <span class="cat-num">02</span>
           <h3>Manga</h3>
-          <p>Chapitres lus, séries en cours ou terminées.</p>
+          <p>Chapitres lus, séries en cours ou terminées</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manga">50 titres</span><span class="tile-more">Voir plus →</span></span>
           <span class="tile-covers" data-tilekey="manga" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30013-BeslEMqiPhlk.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx159655-Kv58QINz1rXm.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114416-XtRJ8tI9GtuI.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-manhwa" href="/manhwa/" data-reveal="">
+        <a class="cat-tile" href="/manhwa/">
           <span class="cat-num">03</span>
           <h3>Manhwa</h3>
-          <p>Webtoons coréens, du one-shot à la série longue.</p>
+          <p>Webtoons coréens, du one-shot à la série longue</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manhwa">50 titres</span><span class="tile-more">Voir plus →</span></span>
           <span class="tile-covers" data-tilekey="manhwa" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx172619-LSoXY45QAas4.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx201009-jTY2arWw21sc.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx128067-wnLBg6Cy1ncs.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-manhua" href="/manhua/" data-reveal="">
+        <a class="cat-tile" href="/manhua/">
           <span class="cat-num">04</span>
           <h3>Manhua</h3>
-          <p>Bande dessinée chinoise, cultivation et fantasy.</p>
+          <p>Bande dessinée chinoise, cultivation et fantasy</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manhua">50 titres</span><span class="tile-more">Voir plus →</span></span>
           <span class="tile-covers" data-tilekey="manhua" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx116353-DYuIigXuPwpZ.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182852-zJr1AdWQWBsa.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b160143-0bRijdCKqbWG.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-webtoon" href="/webtoon/" data-reveal="">
+        <a class="cat-tile" href="/webtoon/">
           <span class="cat-num">05</span>
           <h3>Webtoon</h3>
-          <p>Format vertical, mise à jour au fil des sorties.</p>
+          <p>Format vertical, au fil des sorties</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="webtoon">50 titres</span><span class="tile-more">Voir plus →</span></span>
           <span class="tile-covers" data-tilekey="webtoon" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx119257-Pi21aq3ey9GG.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx128067-wnLBg6Cy1ncs.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx103156-yTVWAW2N8uGi.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-series" href="/series/" data-reveal="">
+        <a class="cat-tile" href="/series/">
           <span class="cat-num">06</span>
           <h3>Séries</h3>
-          <p>Renouvellements suivis, même quand une date change.</p>
+          <p>Renouvellements suivis, même quand une date change</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="series">50 titres</span><span class="tile-more">Voir plus →</span></span>
           <span class="tile-covers" data-tilekey="series" aria-hidden="true"><img src="https://image.tmdb.org/t/p/w342/pQKofoTaTnwQopuU1crUEEqtAfg.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/wxq6fG7Uy2YGaDF7DZFXKOPrSvK.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/UWmlJdJ32eOr1eNx05qbXznlMd.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-drama" href="/dramas/" data-reveal="">
+        <a class="cat-tile" href="/dramas/">
           <span class="cat-num">07</span>
           <h3>Dramas</h3>
-          <p>K-drama, J-drama et C-drama, diffusion en cours.</p>
+          <p>Séries et films coréens, japonais et chinois</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="drama">50 titres</span><span class="tile-more">Voir plus →</span></span>
           <span class="tile-covers" data-tilekey="drama" aria-hidden="true"><img src="https://image.tmdb.org/t/p/w342/e38S2BicwJQZMseiNlAwvPEHnGO.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/uT2na49HN4A6IZZTb9kPHG743Pt.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/7Qxl9oKv3hO2o6L9H91vBhAE592.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-movie" href="/films/" data-reveal="">
+        <a class="cat-tile" href="/films/">
           <span class="cat-num">08</span>
           <h3>Films</h3>
-          <p>Sorties à venir, du festival à la salle obscure.</p>
+          <p>Au cinéma et en streaming, en Belgique et en France</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="movie">80 titres</span><span class="tile-more">Voir plus →</span></span>
           <span class="tile-covers" data-tilekey="movie" aria-hidden="true"><img src="https://image.tmdb.org/t/p/w342/f0YBuh4hyiAheXhh4JnJWoKi9g5.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/iYyDLIObZczAXlMK7HhP7Xc9FRL.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/xXZdyOcQtCmivHyAY5OOdxDoWAs.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-game" href="/jeux/" data-reveal="">
+        <a class="cat-tile" href="/jeux/">
           <span class="cat-num">09</span>
           <h3>Jeux</h3>
-          <p>Dates de sortie confirmées, jusqu'à plusieurs années.</p>
+          <p>Dates confirmées, jusqu'à plusieurs années à l'avance</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="game">50 titres</span><span class="tile-more">Voir plus →</span></span>
           <span class="tile-covers" data-tilekey="game" aria-hidden="true"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobc6d.jpg" alt="" loading="lazy"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/codwj0.jpg" alt="" loading="lazy"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cob1kg.jpg" alt="" loading="lazy"></span>
         </a>
@@ -719,7 +795,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">01</span>
         <h3>Bloodaxe</h3>
         <img src="https://image.tmdb.org/t/p/w342/UWmlJdJ32eOr1eNx05qbXznlMd.jpg" alt="Bloodaxe" loading="lazy">
-        <p class="release-date">Série · 20 janvier 2027</p>
+        <p class="release-date"><span class="cd">J-33</span>Série · 20 janvier 2027</p>
         <p class="blurb">Suivez Erik Hache-Sanglante et sa redoutable épouse, Gunnhild, « Mère des rois », dans leur lutte pour le trône de Norvè…</p>
       </a>
     
@@ -728,7 +804,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">02</span>
         <h3>Neuromancien</h3>
         <img src="https://image.tmdb.org/t/p/w342/pQKofoTaTnwQopuU1crUEEqtAfg.jpg" alt="Neuromancien" loading="lazy">
-        <p class="release-date">Série · 21 janvier 2027</p>
+        <p class="release-date"><span class="cd">J-34</span>Série · 21 janvier 2027</p>
         <p class="blurb">Un hacker de talent tombé en disgrâce et une tueuse affûtée sont recrutés pour une mission de haut vol : voler une dynas…</p>
       </a>
     
@@ -737,7 +813,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">03</span>
         <h3>The Sticks</h3>
         <div class="cat-card-fallback">T</div>
-        <p class="release-date">Série · 4 février 2027</p>
+        <p class="release-date"><span class="cd">J-48</span>Série · 4 février 2027</p>
         <p class="blurb"></p>
       </a>
     
@@ -746,7 +822,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">04</span>
         <h3>Vought, les origines</h3>
         <img src="https://image.tmdb.org/t/p/w342/wxq6fG7Uy2YGaDF7DZFXKOPrSvK.jpg" alt="Vought, les origines" loading="lazy">
-        <p class="release-date">Série · 3 mars 2027</p>
+        <p class="release-date"><span class="cd">J-75</span>Série · 3 mars 2027</p>
         <p class="blurb">Un polar tortueux qui retrace les origines de Vought dans les années 1950, les premières aventures du Petit Soldat et le…</p>
       </a>
     </div>
@@ -758,7 +834,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">01</span>
         <h3>Ashfall</h3>
         <div class="cat-card-fallback">A</div>
-        <p class="release-date">Drama · Série · 29 janvier 2027</p>
+        <p class="release-date"><span class="cd">J-42</span>Drama · Série · 29 janvier 2027</p>
         <p class="blurb"></p>
       </a>
     
@@ -767,7 +843,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">02</span>
         <h3>Last Dance</h3>
         <img src="https://image.tmdb.org/t/p/w342/7Qxl9oKv3hO2o6L9H91vBhAE592.jpg" alt="Last Dance" loading="lazy">
-        <p class="release-date">Drama · Film · 19 février 2027</p>
+        <p class="release-date"><span class="cd">J-63</span>Drama · Film · 19 février 2027</p>
         <p class="blurb"></p>
       </a>
     
@@ -776,7 +852,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">03</span>
         <h3>全領域異常解決室　スセリビメノミコト</h3>
         <img src="https://image.tmdb.org/t/p/w342/uT2na49HN4A6IZZTb9kPHG743Pt.jpg" alt="全領域異常解決室　スセリビメノミコト" loading="lazy">
-        <p class="release-date">Drama · Film · 23 avril 2027</p>
+        <p class="release-date"><span class="cd">J-126</span>Drama · Film · 23 avril 2027</p>
         <p class="blurb"></p>
       </a>
     
@@ -785,7 +861,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">04</span>
         <h3>Hara o kukutte</h3>
         <img src="https://image.tmdb.org/t/p/w342/e38S2BicwJQZMseiNlAwvPEHnGO.jpg" alt="Hara o kukutte" loading="lazy">
-        <p class="release-date">Drama · Film · 19 novembre 2027</p>
+        <p class="release-date"><span class="cd">J-336</span>Drama · Film · 19 novembre 2027</p>
         <p class="blurb"></p>
       </a>
     </div>
@@ -797,7 +873,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">01</span>
         <h3>Disclosure Day</h3>
         <img src="https://image.tmdb.org/t/p/w342/8GRMeKaDFnuzXBzqGiDMzCFDnwQ.jpg" alt="Disclosure Day" loading="lazy">
-        <p class="release-date">Film · Canal+ · 22 décembre 2026</p>
+        <p class="release-date"><span class="cd">J-4</span>Film · Canal+ · 22 décembre 2026</p>
         <p class="blurb">Si vous découvriez que nous ne sommes pas seuls, si quelqu'un vous le montrait, vous le prouvait, cela vous effraierait-…</p>
       </a>
     
@@ -806,7 +882,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">02</span>
         <h3>Demon Slayer : Kimetsu no Yaiba La Forteresse Infinie</h3>
         <img src="https://image.tmdb.org/t/p/w342/wXTU3AFmlUPbqjH68MZ989uHd6k.jpg" alt="Demon Slayer : Kimetsu no Yaiba La Forteresse Infinie" loading="lazy">
-        <p class="release-date">Film · Crunchyroll · 17 février 2027</p>
+        <p class="release-date"><span class="cd">J-61</span>Film · Crunchyroll · 17 février 2027</p>
         <p class="blurb">L'armée des pourfendeurs de démons est attirée dans la Forteresse Infinie, où Tanjiro, Zenitsu et Inosuke  affrontent de…</p>
       </a>
     
@@ -815,7 +891,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">03</span>
         <h3>Sonic 4, le film</h3>
         <img src="https://image.tmdb.org/t/p/w342/iYyDLIObZczAXlMK7HhP7Xc9FRL.jpg" alt="Sonic 4, le film" loading="lazy">
-        <p class="release-date">Film · Au cinéma · 17 mars 2027</p>
+        <p class="release-date"><span class="cd">J-89</span>Film · Au cinéma · 17 mars 2027</p>
         <p class="blurb">Quatrième volet des aventures de Sonic.</p>
       </a>
     
@@ -824,7 +900,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">04</span>
         <h3>Avengers: Secret Wars</h3>
         <img src="https://image.tmdb.org/t/p/w342/f0YBuh4hyiAheXhh4JnJWoKi9g5.jpg" alt="Avengers: Secret Wars" loading="lazy">
-        <p class="release-date">Film · Au cinéma · 15 décembre 2027</p>
+        <p class="release-date"><span class="cd">J-362</span>Film · Au cinéma · 15 décembre 2027</p>
         <p class="blurb">Adaptation de Secret Wars de Jim Shooter et un prochain film de la phase 6 du Marvel Cinematic Universe qui conclura la …</p>
       </a>
     </div>
@@ -836,7 +912,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">01</span>
         <h3>Tomb Raider: Legacy of Atlantis</h3>
         <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cob1kg.jpg" alt="Tomb Raider: Legacy of Atlantis" loading="lazy">
-        <p class="release-date">Jeu · 12 février 2027</p>
+        <p class="release-date"><span class="cd">J-56</span>Jeu · 12 février 2027</p>
         <p class="blurb">Tomb Raider: Legacy of Atlantis is a reimagining of Lara Croft’s 1996 genre-defining game with visuals powered by Unreal…</p>
       </a>
     
@@ -845,7 +921,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">02</span>
         <h3>Fable</h3>
         <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobc6d.jpg" alt="Fable" loading="lazy">
-        <p class="release-date">Jeu · 23 février 2027</p>
+        <p class="release-date"><span class="cd">J-67</span>Jeu · 23 février 2027</p>
         <p class="blurb">Become the Hero you want to be in an immersive open-world action-RPG where each choice shapes your journey, reputation i…</p>
       </a>
     
@@ -854,7 +930,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">03</span>
         <h3>Exodus</h3>
         <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaott.jpg" alt="Exodus" loading="lazy">
-        <p class="release-date">Jeu · 7 avril 2027</p>
+        <p class="release-date"><span class="cd">J-110</span>Jeu · 7 avril 2027</p>
         <p class="blurb">Step forward into Exodus — a cinematic, single-player action RPG set in a new, far-future sci-fi universe. Rise from sal…</p>
       </a>
     
@@ -863,7 +939,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">04</span>
         <h3>The Witcher IV</h3>
         <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/codwj0.jpg" alt="The Witcher IV" loading="lazy">
-        <p class="release-date">Jeu · 31 décembre 2028</p>
+        <p class="release-date"><span class="cd">J-744</span>Jeu · 31 décembre 2028</p>
         <p class="blurb">The Witcher IV is a single-player, open-world RPG from CD PROJEKT RED. At the start of a new saga, players take on the r…</p>
       </a>
     </div>
@@ -872,71 +948,71 @@ It sounds like a dream scenario that…</p>
   </section>
   <section id="categories-en" class="lang-panel lang-panel-en">
     <div class="section-head">
-      <p class="kicker">Nine worlds, one hub</p>
-      <h2>Stop juggling ten different apps.</h2>
-      <p class="section-body">Every category has its own fandom — and its own dedicated app. TSUGI brings them all together, with the same tracking tools everywhere.</p>
+      <p class="kicker">Categories</p>
+      <h2>Nine categories, one calendar</h2>
+      <p class="section-body">Every fandom has its own sources and dates. TSUGI brings them together and tracks them with the same tools.</p>
     </div>
     <div class="cat-bento">
-        <a class="cat-tile hue-anime" href="/en/anime/" data-reveal="">
+        <a class="cat-tile" href="/en/anime/">
           <span class="cat-num">01</span>
           <h3>Anime</h3>
-          <p>Seasons, movies and OVAs tracked episode by episode.</p>
+          <p>Seasons, movies and OVAs, episode by episode</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="anime">50 titles</span><span class="tile-more">See more →</span></span>
           <span class="tile-covers" data-tilekey="anime" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171952-BJFSnfUfmlc0.png" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209939-g2Njkml1rheG.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178031-XNWYP6Qf18bB.png" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-manga" href="/en/manga/" data-reveal="">
+        <a class="cat-tile" href="/en/manga/">
           <span class="cat-num">02</span>
           <h3>Manga</h3>
-          <p>Chapters read, series ongoing or completed.</p>
+          <p>Chapters read, series ongoing or completed</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manga">50 titles</span><span class="tile-more">See more →</span></span>
           <span class="tile-covers" data-tilekey="manga" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30013-BeslEMqiPhlk.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx159655-Kv58QINz1rXm.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114416-XtRJ8tI9GtuI.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-manhwa" href="/en/manhwa/" data-reveal="">
+        <a class="cat-tile" href="/en/manhwa/">
           <span class="cat-num">03</span>
           <h3>Manhwa</h3>
-          <p>Korean webtoons, from one-shots to long-running series.</p>
+          <p>Korean webtoons, from one-shots to long series</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manhwa">50 titles</span><span class="tile-more">See more →</span></span>
           <span class="tile-covers" data-tilekey="manhwa" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx172619-LSoXY45QAas4.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx201009-jTY2arWw21sc.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx128067-wnLBg6Cy1ncs.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-manhua" href="/en/manhua/" data-reveal="">
+        <a class="cat-tile" href="/en/manhua/">
           <span class="cat-num">04</span>
           <h3>Manhua</h3>
-          <p>Chinese comics, cultivation and fantasy.</p>
+          <p>Chinese comics, cultivation and fantasy</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manhua">50 titles</span><span class="tile-more">See more →</span></span>
           <span class="tile-covers" data-tilekey="manhua" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx116353-DYuIigXuPwpZ.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182852-zJr1AdWQWBsa.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b160143-0bRijdCKqbWG.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-webtoon" href="/en/webtoon/" data-reveal="">
+        <a class="cat-tile" href="/en/webtoon/">
           <span class="cat-num">05</span>
           <h3>Webtoon</h3>
-          <p>Vertical format, updated as new episodes drop.</p>
+          <p>Vertical format, as new episodes drop</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="webtoon">50 titles</span><span class="tile-more">See more →</span></span>
           <span class="tile-covers" data-tilekey="webtoon" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx119257-Pi21aq3ey9GG.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx128067-wnLBg6Cy1ncs.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx103156-yTVWAW2N8uGi.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-series" href="/en/series/" data-reveal="">
+        <a class="cat-tile" href="/en/series/">
           <span class="cat-num">06</span>
           <h3>Series</h3>
-          <p>Renewals tracked, even when a date changes.</p>
+          <p>Renewals tracked, even when a date changes</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="series">50 titles</span><span class="tile-more">See more →</span></span>
           <span class="tile-covers" data-tilekey="series" aria-hidden="true"><img src="https://image.tmdb.org/t/p/w342/pQKofoTaTnwQopuU1crUEEqtAfg.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/wxq6fG7Uy2YGaDF7DZFXKOPrSvK.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/UWmlJdJ32eOr1eNx05qbXznlMd.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-drama" href="/en/dramas/" data-reveal="">
+        <a class="cat-tile" href="/en/dramas/">
           <span class="cat-num">07</span>
           <h3>Dramas</h3>
-          <p>K-drama, J-drama and C-drama, currently airing.</p>
+          <p>Korean, Japanese and Chinese series and films</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="drama">50 titles</span><span class="tile-more">See more →</span></span>
           <span class="tile-covers" data-tilekey="drama" aria-hidden="true"><img src="https://image.tmdb.org/t/p/w342/e38S2BicwJQZMseiNlAwvPEHnGO.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/uT2na49HN4A6IZZTb9kPHG743Pt.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/7Qxl9oKv3hO2o6L9H91vBhAE592.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-movie" href="/en/films/" data-reveal="">
+        <a class="cat-tile" href="/en/films/">
           <span class="cat-num">08</span>
           <h3>Movies</h3>
-          <p>Upcoming releases, from festival premieres to theaters.</p>
+          <p>In cinemas and on streaming, in Belgium and France</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="movie">80 titles</span><span class="tile-more">See more →</span></span>
           <span class="tile-covers" data-tilekey="movie" aria-hidden="true"><img src="https://image.tmdb.org/t/p/w342/f0YBuh4hyiAheXhh4JnJWoKi9g5.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/iYyDLIObZczAXlMK7HhP7Xc9FRL.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/xXZdyOcQtCmivHyAY5OOdxDoWAs.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-game" href="/en/jeux/" data-reveal="">
+        <a class="cat-tile" href="/en/jeux/">
           <span class="cat-num">09</span>
           <h3>Games</h3>
-          <p>Confirmed release dates, even years out.</p>
+          <p>Confirmed dates, even years ahead</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="game">50 titles</span><span class="tile-more">See more →</span></span>
           <span class="tile-covers" data-tilekey="game" aria-hidden="true"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobc6d.jpg" alt="" loading="lazy"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/codwj0.jpg" alt="" loading="lazy"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cob1kg.jpg" alt="" loading="lazy"></span>
         </a>
@@ -1145,7 +1221,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">01</span>
         <h3>Bloodaxe</h3>
         <img src="https://image.tmdb.org/t/p/w342/UWmlJdJ32eOr1eNx05qbXznlMd.jpg" alt="Bloodaxe" loading="lazy">
-        <p class="release-date">Series · Jan 20, 2027</p>
+        <p class="release-date"><span class="cd">D-33</span>Series · Jan 20, 2027</p>
         <p class="blurb">Suivez Erik Hache-Sanglante et sa redoutable épouse, Gunnhild, « Mère des rois », dans leur lutte pour le trône de Norvè…</p>
       </a>
     
@@ -1154,7 +1230,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">02</span>
         <h3>Neuromancien</h3>
         <img src="https://image.tmdb.org/t/p/w342/pQKofoTaTnwQopuU1crUEEqtAfg.jpg" alt="Neuromancien" loading="lazy">
-        <p class="release-date">Series · Jan 21, 2027</p>
+        <p class="release-date"><span class="cd">D-34</span>Series · Jan 21, 2027</p>
         <p class="blurb">Un hacker de talent tombé en disgrâce et une tueuse affûtée sont recrutés pour une mission de haut vol : voler une dynas…</p>
       </a>
     
@@ -1163,7 +1239,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">03</span>
         <h3>The Sticks</h3>
         <div class="cat-card-fallback">T</div>
-        <p class="release-date">Series · Feb 4, 2027</p>
+        <p class="release-date"><span class="cd">D-48</span>Series · Feb 4, 2027</p>
         <p class="blurb"></p>
       </a>
     
@@ -1172,7 +1248,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">04</span>
         <h3>Vought, les origines</h3>
         <img src="https://image.tmdb.org/t/p/w342/wxq6fG7Uy2YGaDF7DZFXKOPrSvK.jpg" alt="Vought, les origines" loading="lazy">
-        <p class="release-date">Series · Mar 3, 2027</p>
+        <p class="release-date"><span class="cd">D-75</span>Series · Mar 3, 2027</p>
         <p class="blurb">Un polar tortueux qui retrace les origines de Vought dans les années 1950, les premières aventures du Petit Soldat et le…</p>
       </a>
     </div>
@@ -1184,7 +1260,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">01</span>
         <h3>Ashfall</h3>
         <div class="cat-card-fallback">A</div>
-        <p class="release-date">Drama · Series · Jan 29, 2027</p>
+        <p class="release-date"><span class="cd">D-42</span>Drama · Series · Jan 29, 2027</p>
         <p class="blurb"></p>
       </a>
     
@@ -1193,7 +1269,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">02</span>
         <h3>Last Dance</h3>
         <img src="https://image.tmdb.org/t/p/w342/7Qxl9oKv3hO2o6L9H91vBhAE592.jpg" alt="Last Dance" loading="lazy">
-        <p class="release-date">Drama · Film · Feb 19, 2027</p>
+        <p class="release-date"><span class="cd">D-63</span>Drama · Film · Feb 19, 2027</p>
         <p class="blurb"></p>
       </a>
     
@@ -1202,7 +1278,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">03</span>
         <h3>全領域異常解決室　スセリビメノミコト</h3>
         <img src="https://image.tmdb.org/t/p/w342/uT2na49HN4A6IZZTb9kPHG743Pt.jpg" alt="全領域異常解決室　スセリビメノミコト" loading="lazy">
-        <p class="release-date">Drama · Film · Apr 23, 2027</p>
+        <p class="release-date"><span class="cd">D-126</span>Drama · Film · Apr 23, 2027</p>
         <p class="blurb"></p>
       </a>
     
@@ -1211,7 +1287,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">04</span>
         <h3>Hara o kukutte</h3>
         <img src="https://image.tmdb.org/t/p/w342/e38S2BicwJQZMseiNlAwvPEHnGO.jpg" alt="Hara o kukutte" loading="lazy">
-        <p class="release-date">Drama · Film · Nov 19, 2027</p>
+        <p class="release-date"><span class="cd">D-336</span>Drama · Film · Nov 19, 2027</p>
         <p class="blurb"></p>
       </a>
     </div>
@@ -1223,7 +1299,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">01</span>
         <h3>Disclosure Day</h3>
         <img src="https://image.tmdb.org/t/p/w342/8GRMeKaDFnuzXBzqGiDMzCFDnwQ.jpg" alt="Disclosure Day" loading="lazy">
-        <p class="release-date">Movie · Canal+ · Dec 22, 2026</p>
+        <p class="release-date"><span class="cd">D-4</span>Movie · Canal+ · Dec 22, 2026</p>
         <p class="blurb">Si vous découvriez que nous ne sommes pas seuls, si quelqu'un vous le montrait, vous le prouvait, cela vous effraierait-…</p>
       </a>
     
@@ -1232,7 +1308,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">02</span>
         <h3>Demon Slayer : Kimetsu no Yaiba La Forteresse Infinie</h3>
         <img src="https://image.tmdb.org/t/p/w342/wXTU3AFmlUPbqjH68MZ989uHd6k.jpg" alt="Demon Slayer : Kimetsu no Yaiba La Forteresse Infinie" loading="lazy">
-        <p class="release-date">Movie · Crunchyroll · Feb 17, 2027</p>
+        <p class="release-date"><span class="cd">D-61</span>Movie · Crunchyroll · Feb 17, 2027</p>
         <p class="blurb">L'armée des pourfendeurs de démons est attirée dans la Forteresse Infinie, où Tanjiro, Zenitsu et Inosuke  affrontent de…</p>
       </a>
     
@@ -1241,7 +1317,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">03</span>
         <h3>Sonic 4, le film</h3>
         <img src="https://image.tmdb.org/t/p/w342/iYyDLIObZczAXlMK7HhP7Xc9FRL.jpg" alt="Sonic 4, le film" loading="lazy">
-        <p class="release-date">Movie · In cinemas · Mar 17, 2027</p>
+        <p class="release-date"><span class="cd">D-89</span>Movie · In cinemas · Mar 17, 2027</p>
         <p class="blurb">Quatrième volet des aventures de Sonic.</p>
       </a>
     
@@ -1250,7 +1326,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">04</span>
         <h3>Avengers: Secret Wars</h3>
         <img src="https://image.tmdb.org/t/p/w342/f0YBuh4hyiAheXhh4JnJWoKi9g5.jpg" alt="Avengers: Secret Wars" loading="lazy">
-        <p class="release-date">Movie · In cinemas · Dec 15, 2027</p>
+        <p class="release-date"><span class="cd">D-362</span>Movie · In cinemas · Dec 15, 2027</p>
         <p class="blurb">Adaptation de Secret Wars de Jim Shooter et un prochain film de la phase 6 du Marvel Cinematic Universe qui conclura la …</p>
       </a>
     </div>
@@ -1262,7 +1338,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">01</span>
         <h3>Tomb Raider: Legacy of Atlantis</h3>
         <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cob1kg.jpg" alt="Tomb Raider: Legacy of Atlantis" loading="lazy">
-        <p class="release-date">Game · Feb 12, 2027</p>
+        <p class="release-date"><span class="cd">D-56</span>Game · Feb 12, 2027</p>
         <p class="blurb">Tomb Raider: Legacy of Atlantis is a reimagining of Lara Croft’s 1996 genre-defining game with visuals powered by Unreal…</p>
       </a>
     
@@ -1271,7 +1347,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">02</span>
         <h3>Fable</h3>
         <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobc6d.jpg" alt="Fable" loading="lazy">
-        <p class="release-date">Game · Feb 23, 2027</p>
+        <p class="release-date"><span class="cd">D-67</span>Game · Feb 23, 2027</p>
         <p class="blurb">Become the Hero you want to be in an immersive open-world action-RPG where each choice shapes your journey, reputation i…</p>
       </a>
     
@@ -1280,7 +1356,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">03</span>
         <h3>Exodus</h3>
         <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaott.jpg" alt="Exodus" loading="lazy">
-        <p class="release-date">Game · Apr 7, 2027</p>
+        <p class="release-date"><span class="cd">D-110</span>Game · Apr 7, 2027</p>
         <p class="blurb">Step forward into Exodus — a cinematic, single-player action RPG set in a new, far-future sci-fi universe. Rise from sal…</p>
       </a>
     
@@ -1289,7 +1365,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">04</span>
         <h3>The Witcher IV</h3>
         <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/codwj0.jpg" alt="The Witcher IV" loading="lazy">
-        <p class="release-date">Game · Dec 31, 2028</p>
+        <p class="release-date"><span class="cd">D-744</span>Game · Dec 31, 2028</p>
         <p class="blurb">The Witcher IV is a single-player, open-world RPG from CD PROJEKT RED. At the start of a new saga, players take on the r…</p>
       </a>
     </div>
@@ -1298,71 +1374,71 @@ It sounds like a dream scenario that…</p>
   </section>
   <section id="categories" class="lang-panel lang-panel-nl">
     <div class="section-head">
-      <p class="kicker">Negen werelden, één hub</p>
-      <h2>Stop met jongleren tussen tien apps.</h2>
-      <p class="section-body">Elke categorie heeft zijn eigen fandom — en zijn eigen app. TSUGI brengt ze allemaal samen, met overal dezelfde volgtools.</p>
+      <p class="kicker">Categorieën</p>
+      <h2>Negen categorieën, één kalender</h2>
+      <p class="section-body">Elke fandom heeft eigen bronnen en data. TSUGI brengt ze samen en volgt ze met dezelfde tools.</p>
     </div>
     <div class="cat-bento">
-        <a class="cat-tile hue-anime" href="/nl/anime/" data-reveal="">
+        <a class="cat-tile" href="/nl/anime/">
           <span class="cat-num">01</span>
           <h3>Anime</h3>
-          <p>Seizoenen, films en OVA's, episode per episode gevolgd.</p>
+          <p>Seizoenen, films en OVA's, episode per episode</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="anime">50 titels</span><span class="tile-more">Meer zien →</span></span>
           <span class="tile-covers" data-tilekey="anime" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171952-BJFSnfUfmlc0.png" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209939-g2Njkml1rheG.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178031-XNWYP6Qf18bB.png" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-manga" href="/nl/manga/" data-reveal="">
+        <a class="cat-tile" href="/nl/manga/">
           <span class="cat-num">02</span>
           <h3>Manga</h3>
-          <p>Gelezen hoofdstukken, lopende of afgeronde series.</p>
+          <p>Gelezen hoofdstukken, lopende of afgeronde series</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manga">50 titels</span><span class="tile-more">Meer zien →</span></span>
           <span class="tile-covers" data-tilekey="manga" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30013-BeslEMqiPhlk.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx159655-Kv58QINz1rXm.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114416-XtRJ8tI9GtuI.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-manhwa" href="/nl/manhwa/" data-reveal="">
+        <a class="cat-tile" href="/nl/manhwa/">
           <span class="cat-num">03</span>
           <h3>Manhwa</h3>
-          <p>Koreaanse webtoons, van oneshot tot langlopende serie.</p>
+          <p>Koreaanse webtoons, van oneshot tot lange serie</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manhwa">50 titels</span><span class="tile-more">Meer zien →</span></span>
           <span class="tile-covers" data-tilekey="manhwa" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx172619-LSoXY45QAas4.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx201009-jTY2arWw21sc.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx128067-wnLBg6Cy1ncs.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-manhua" href="/nl/manhua/" data-reveal="">
+        <a class="cat-tile" href="/nl/manhua/">
           <span class="cat-num">04</span>
           <h3>Manhua</h3>
-          <p>Chinese strips, cultivation en fantasy.</p>
+          <p>Chinese strips, cultivation en fantasy</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manhua">50 titels</span><span class="tile-more">Meer zien →</span></span>
           <span class="tile-covers" data-tilekey="manhua" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx116353-DYuIigXuPwpZ.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182852-zJr1AdWQWBsa.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b160143-0bRijdCKqbWG.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-webtoon" href="/nl/webtoon/" data-reveal="">
+        <a class="cat-tile" href="/nl/webtoon/">
           <span class="cat-num">05</span>
           <h3>Webtoon</h3>
-          <p>Verticaal formaat, bijgewerkt bij elke nieuwe release.</p>
+          <p>Verticaal formaat, bij elke nieuwe release</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="webtoon">50 titels</span><span class="tile-more">Meer zien →</span></span>
           <span class="tile-covers" data-tilekey="webtoon" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx119257-Pi21aq3ey9GG.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx128067-wnLBg6Cy1ncs.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx103156-yTVWAW2N8uGi.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-series" href="/nl/series/" data-reveal="">
+        <a class="cat-tile" href="/nl/series/">
           <span class="cat-num">06</span>
           <h3>Series</h3>
-          <p>Verlengingen gevolgd, ook als een datum verandert.</p>
+          <p>Verlengingen gevolgd, ook als een datum verandert</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="series">50 titels</span><span class="tile-more">Meer zien →</span></span>
           <span class="tile-covers" data-tilekey="series" aria-hidden="true"><img src="https://image.tmdb.org/t/p/w342/pQKofoTaTnwQopuU1crUEEqtAfg.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/wxq6fG7Uy2YGaDF7DZFXKOPrSvK.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/UWmlJdJ32eOr1eNx05qbXznlMd.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-drama" href="/nl/dramas/" data-reveal="">
+        <a class="cat-tile" href="/nl/dramas/">
           <span class="cat-num">07</span>
           <h3>Dramas</h3>
-          <p>K-drama, J-drama en C-drama, nu in uitzending.</p>
+          <p>Koreaanse, Japanse en Chinese series en films</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="drama">50 titels</span><span class="tile-more">Meer zien →</span></span>
           <span class="tile-covers" data-tilekey="drama" aria-hidden="true"><img src="https://image.tmdb.org/t/p/w342/e38S2BicwJQZMseiNlAwvPEHnGO.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/uT2na49HN4A6IZZTb9kPHG743Pt.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/7Qxl9oKv3hO2o6L9H91vBhAE592.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-movie" href="/nl/films/" data-reveal="">
+        <a class="cat-tile" href="/nl/films/">
           <span class="cat-num">08</span>
           <h3>Films</h3>
-          <p>Aankomende releases, van festival tot bioscoop.</p>
+          <p>In de bioscoop en op streaming, in België en Frankrijk</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="movie">80 titels</span><span class="tile-more">Meer zien →</span></span>
           <span class="tile-covers" data-tilekey="movie" aria-hidden="true"><img src="https://image.tmdb.org/t/p/w342/f0YBuh4hyiAheXhh4JnJWoKi9g5.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/iYyDLIObZczAXlMK7HhP7Xc9FRL.jpg" alt="" loading="lazy"><img src="https://image.tmdb.org/t/p/w342/xXZdyOcQtCmivHyAY5OOdxDoWAs.jpg" alt="" loading="lazy"></span>
         </a>
-        <a class="cat-tile hue-game" href="/nl/jeux/" data-reveal="">
+        <a class="cat-tile" href="/nl/jeux/">
           <span class="cat-num">09</span>
           <h3>Games</h3>
-          <p>Bevestigde releasedata, zelfs jaren vooruit.</p>
+          <p>Bevestigde data, zelfs jaren vooruit</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="game">50 titels</span><span class="tile-more">Meer zien →</span></span>
           <span class="tile-covers" data-tilekey="game" aria-hidden="true"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobc6d.jpg" alt="" loading="lazy"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/codwj0.jpg" alt="" loading="lazy"><img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cob1kg.jpg" alt="" loading="lazy"></span>
         </a>
@@ -1571,7 +1647,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">01</span>
         <h3>Bloodaxe</h3>
         <img src="https://image.tmdb.org/t/p/w342/UWmlJdJ32eOr1eNx05qbXznlMd.jpg" alt="Bloodaxe" loading="lazy">
-        <p class="release-date">Serie · 20 januari 2027</p>
+        <p class="release-date"><span class="cd">D-33</span>Serie · 20 januari 2027</p>
         <p class="blurb">Suivez Erik Hache-Sanglante et sa redoutable épouse, Gunnhild, « Mère des rois », dans leur lutte pour le trône de Norvè…</p>
       </a>
     
@@ -1580,7 +1656,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">02</span>
         <h3>Neuromancien</h3>
         <img src="https://image.tmdb.org/t/p/w342/pQKofoTaTnwQopuU1crUEEqtAfg.jpg" alt="Neuromancien" loading="lazy">
-        <p class="release-date">Serie · 21 januari 2027</p>
+        <p class="release-date"><span class="cd">D-34</span>Serie · 21 januari 2027</p>
         <p class="blurb">Un hacker de talent tombé en disgrâce et une tueuse affûtée sont recrutés pour une mission de haut vol : voler une dynas…</p>
       </a>
     
@@ -1589,7 +1665,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">03</span>
         <h3>The Sticks</h3>
         <div class="cat-card-fallback">T</div>
-        <p class="release-date">Serie · 4 februari 2027</p>
+        <p class="release-date"><span class="cd">D-48</span>Serie · 4 februari 2027</p>
         <p class="blurb"></p>
       </a>
     
@@ -1598,7 +1674,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">04</span>
         <h3>Vought, les origines</h3>
         <img src="https://image.tmdb.org/t/p/w342/wxq6fG7Uy2YGaDF7DZFXKOPrSvK.jpg" alt="Vought, les origines" loading="lazy">
-        <p class="release-date">Serie · 3 maart 2027</p>
+        <p class="release-date"><span class="cd">D-75</span>Serie · 3 maart 2027</p>
         <p class="blurb">Un polar tortueux qui retrace les origines de Vought dans les années 1950, les premières aventures du Petit Soldat et le…</p>
       </a>
     </div>
@@ -1610,7 +1686,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">01</span>
         <h3>Ashfall</h3>
         <div class="cat-card-fallback">A</div>
-        <p class="release-date">Drama · Serie · 29 januari 2027</p>
+        <p class="release-date"><span class="cd">D-42</span>Drama · Serie · 29 januari 2027</p>
         <p class="blurb"></p>
       </a>
     
@@ -1619,7 +1695,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">02</span>
         <h3>Last Dance</h3>
         <img src="https://image.tmdb.org/t/p/w342/7Qxl9oKv3hO2o6L9H91vBhAE592.jpg" alt="Last Dance" loading="lazy">
-        <p class="release-date">Drama · Film · 19 februari 2027</p>
+        <p class="release-date"><span class="cd">D-63</span>Drama · Film · 19 februari 2027</p>
         <p class="blurb"></p>
       </a>
     
@@ -1628,7 +1704,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">03</span>
         <h3>全領域異常解決室　スセリビメノミコト</h3>
         <img src="https://image.tmdb.org/t/p/w342/uT2na49HN4A6IZZTb9kPHG743Pt.jpg" alt="全領域異常解決室　スセリビメノミコト" loading="lazy">
-        <p class="release-date">Drama · Film · 23 april 2027</p>
+        <p class="release-date"><span class="cd">D-126</span>Drama · Film · 23 april 2027</p>
         <p class="blurb"></p>
       </a>
     
@@ -1637,7 +1713,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">04</span>
         <h3>Hara o kukutte</h3>
         <img src="https://image.tmdb.org/t/p/w342/e38S2BicwJQZMseiNlAwvPEHnGO.jpg" alt="Hara o kukutte" loading="lazy">
-        <p class="release-date">Drama · Film · 19 november 2027</p>
+        <p class="release-date"><span class="cd">D-336</span>Drama · Film · 19 november 2027</p>
         <p class="blurb"></p>
       </a>
     </div>
@@ -1649,7 +1725,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">01</span>
         <h3>Disclosure Day</h3>
         <img src="https://image.tmdb.org/t/p/w342/8GRMeKaDFnuzXBzqGiDMzCFDnwQ.jpg" alt="Disclosure Day" loading="lazy">
-        <p class="release-date">Film · Canal+ · 22 december 2026</p>
+        <p class="release-date"><span class="cd">D-4</span>Film · Canal+ · 22 december 2026</p>
         <p class="blurb">Si vous découvriez que nous ne sommes pas seuls, si quelqu'un vous le montrait, vous le prouvait, cela vous effraierait-…</p>
       </a>
     
@@ -1658,7 +1734,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">02</span>
         <h3>Demon Slayer : Kimetsu no Yaiba La Forteresse Infinie</h3>
         <img src="https://image.tmdb.org/t/p/w342/wXTU3AFmlUPbqjH68MZ989uHd6k.jpg" alt="Demon Slayer : Kimetsu no Yaiba La Forteresse Infinie" loading="lazy">
-        <p class="release-date">Film · Crunchyroll · 17 februari 2027</p>
+        <p class="release-date"><span class="cd">D-61</span>Film · Crunchyroll · 17 februari 2027</p>
         <p class="blurb">L'armée des pourfendeurs de démons est attirée dans la Forteresse Infinie, où Tanjiro, Zenitsu et Inosuke  affrontent de…</p>
       </a>
     
@@ -1667,7 +1743,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">03</span>
         <h3>Sonic 4, le film</h3>
         <img src="https://image.tmdb.org/t/p/w342/iYyDLIObZczAXlMK7HhP7Xc9FRL.jpg" alt="Sonic 4, le film" loading="lazy">
-        <p class="release-date">Film · In de bioscoop · 17 maart 2027</p>
+        <p class="release-date"><span class="cd">D-89</span>Film · In de bioscoop · 17 maart 2027</p>
         <p class="blurb">Quatrième volet des aventures de Sonic.</p>
       </a>
     
@@ -1676,7 +1752,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">04</span>
         <h3>Avengers: Secret Wars</h3>
         <img src="https://image.tmdb.org/t/p/w342/f0YBuh4hyiAheXhh4JnJWoKi9g5.jpg" alt="Avengers: Secret Wars" loading="lazy">
-        <p class="release-date">Film · In de bioscoop · 15 december 2027</p>
+        <p class="release-date"><span class="cd">D-362</span>Film · In de bioscoop · 15 december 2027</p>
         <p class="blurb">Adaptation de Secret Wars de Jim Shooter et un prochain film de la phase 6 du Marvel Cinematic Universe qui conclura la …</p>
       </a>
     </div>
@@ -1688,7 +1764,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">01</span>
         <h3>Tomb Raider: Legacy of Atlantis</h3>
         <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cob1kg.jpg" alt="Tomb Raider: Legacy of Atlantis" loading="lazy">
-        <p class="release-date">Game · 12 februari 2027</p>
+        <p class="release-date"><span class="cd">D-56</span>Game · 12 februari 2027</p>
         <p class="blurb">Tomb Raider: Legacy of Atlantis is a reimagining of Lara Croft’s 1996 genre-defining game with visuals powered by Unreal…</p>
       </a>
     
@@ -1697,7 +1773,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">02</span>
         <h3>Fable</h3>
         <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobc6d.jpg" alt="Fable" loading="lazy">
-        <p class="release-date">Game · 23 februari 2027</p>
+        <p class="release-date"><span class="cd">D-67</span>Game · 23 februari 2027</p>
         <p class="blurb">Become the Hero you want to be in an immersive open-world action-RPG where each choice shapes your journey, reputation i…</p>
       </a>
     
@@ -1706,7 +1782,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">03</span>
         <h3>Exodus</h3>
         <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaott.jpg" alt="Exodus" loading="lazy">
-        <p class="release-date">Game · 7 april 2027</p>
+        <p class="release-date"><span class="cd">D-110</span>Game · 7 april 2027</p>
         <p class="blurb">Step forward into Exodus — a cinematic, single-player action RPG set in a new, far-future sci-fi universe. Rise from sal…</p>
       </a>
     
@@ -1715,7 +1791,7 @@ It sounds like a dream scenario that…</p>
         <span class="idx">04</span>
         <h3>The Witcher IV</h3>
         <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/codwj0.jpg" alt="The Witcher IV" loading="lazy">
-        <p class="release-date">Game · 31 december 2028</p>
+        <p class="release-date"><span class="cd">D-744</span>Game · 31 december 2028</p>
         <p class="blurb">The Witcher IV is a single-player, open-world RPG from CD PROJEKT RED. At the start of a new saga, players take on the r…</p>
       </a>
     </div>
@@ -1725,108 +1801,129 @@ It sounds like a dream scenario that…</p>
 
   <section id="features-fr" class="lang-panel lang-panel-fr">
     <div class="section-head">
-      <p class="kicker">Pourquoi TSUGI</p>
-      <h2>Pensé pour qu'on ne rate plus une sortie.</h2>
+      <p class="kicker">L'app</p>
+      <h2>Pour ne plus rater une sortie</h2>
     </div>
-    <div class="feat-grid">
-        <div class="feat-card" data-reveal="">
+    <div class="feat-layout">
+      <div class="feat-grid">
+        <div class="feat-card">
           <div class="num">01</div>
           <h3>Alertes de sortie</h3>
           <p>Un nouvel épisode, chapitre ou une nouvelle saison sort ? TSUGI vous notifie directement, sans avoir à vérifier dix sites.</p>
         </div>
-        <div class="feat-card" data-reveal="">
+        <div class="feat-card">
           <div class="num">02</div>
           <h3>Bibliothèque personnelle</h3>
           <p>Progression épisode par épisode ou chapitre par chapitre, statut de suivi et note sur 5 étoiles pour chaque titre.</p>
         </div>
-        <div class="feat-card" data-reveal="">
+        <div class="feat-card">
           <div class="num">03</div>
           <h3>Synchronisé partout</h3>
           <p>Votre liste vous suit d'un appareil à l'autre, en continu, sans rien faire de plus.</p>
         </div>
-        <div class="feat-card" data-reveal="">
+        <div class="feat-card">
           <div class="num">04</div>
           <h3>Filtres avancés</h3>
           <p>Genre, statut de diffusion, recherche par titre — sur chaque catégorie, pour retrouver exactement ce que vous cherchez.</p>
         </div>
-        <div class="feat-card feat-wide" data-reveal="">
+        <div class="feat-card">
           <div class="num">05</div>
-          <h3>IA &amp; Recommandations de sorties</h3>
-          <p>Alimenté par l'IA : recherche en langage naturel et recommandations intelligentes des sorties et nouveautés à venir.</p>
+          <h3>Recherche et suggestions</h3>
+          <p>Cherchez en langage courant et recevez des suggestions parmi les sorties à venir, selon ce que vous suivez déjà.</p>
         </div>
+      </div>
+      <div class="feat-shots" aria-hidden="true">
+        <img src="/img/shot-feed.png" alt="" loading="lazy">
+        <img src="/img/shot-calendrier.png" alt="" loading="lazy">
+        <img src="/img/shot-maliste.png" alt="" loading="lazy">
+      </div>
     </div>
   </section>
   <section id="features-en" class="lang-panel lang-panel-en">
     <div class="section-head">
-      <p class="kicker">Why TSUGI</p>
-      <h2>Built so you never miss a release again.</h2>
+      <p class="kicker">The app</p>
+      <h2>So you never miss a release</h2>
     </div>
-    <div class="feat-grid">
-        <div class="feat-card" data-reveal="">
+    <div class="feat-layout">
+      <div class="feat-grid">
+        <div class="feat-card">
           <div class="num">01</div>
           <h3>Release alerts</h3>
           <p>A new episode, chapter, or season drops? TSUGI notifies you directly — no need to check ten different sites.</p>
         </div>
-        <div class="feat-card" data-reveal="">
+        <div class="feat-card">
           <div class="num">02</div>
           <h3>Personal library</h3>
           <p>Episode-by-episode or chapter-by-chapter progress, tracking status, and a 5-star rating for every title.</p>
         </div>
-        <div class="feat-card" data-reveal="">
+        <div class="feat-card">
           <div class="num">03</div>
           <h3>Synced everywhere</h3>
           <p>Your list follows you from one device to the next, automatically, with nothing extra to do.</p>
         </div>
-        <div class="feat-card" data-reveal="">
+        <div class="feat-card">
           <div class="num">04</div>
           <h3>Advanced filters</h3>
           <p>Genre, airing status, title search — on every category, so you find exactly what you're looking for.</p>
         </div>
-        <div class="feat-card feat-wide" data-reveal="">
+        <div class="feat-card">
           <div class="num">05</div>
-          <h3>AI &amp; Upcoming Release Recommendations</h3>
-          <p>AI-powered natural language search and smart recommendations for upcoming releases and new titles.</p>
+          <h3>Search and suggestions</h3>
+          <p>Search in plain words and get suggestions among upcoming releases, based on what you already follow.</p>
         </div>
+      </div>
+      <div class="feat-shots" aria-hidden="true">
+        <img src="/img/shot-feed.png" alt="" loading="lazy">
+        <img src="/img/shot-calendrier.png" alt="" loading="lazy">
+        <img src="/img/shot-maliste.png" alt="" loading="lazy">
+      </div>
     </div>
   </section>
   <section id="features" class="lang-panel lang-panel-nl">
     <div class="section-head">
-      <p class="kicker">Waarom TSUGI</p>
-      <h2>Gemaakt zodat je nooit meer een release mist.</h2>
+      <p class="kicker">De app</p>
+      <h2>Zodat je nooit meer een release mist</h2>
     </div>
-    <div class="feat-grid">
-        <div class="feat-card" data-reveal="">
+    <div class="feat-layout">
+      <div class="feat-grid">
+        <div class="feat-card">
           <div class="num">01</div>
           <h3>Releasemeldingen</h3>
           <p>Een nieuwe episode, hoofdstuk of seizoen verschijnt? TSUGI stuurt je direct een melding — geen tien sites meer checken.</p>
         </div>
-        <div class="feat-card" data-reveal="">
+        <div class="feat-card">
           <div class="num">02</div>
           <h3>Persoonlijke bibliotheek</h3>
           <p>Voortgang per episode of hoofdstuk, volgstatus en een beoordeling van 5 sterren per titel.</p>
         </div>
-        <div class="feat-card" data-reveal="">
+        <div class="feat-card">
           <div class="num">03</div>
           <h3>Overal gesynchroniseerd</h3>
           <p>Je lijst volgt je van het ene apparaat naar het andere, automatisch, zonder extra moeite.</p>
         </div>
-        <div class="feat-card" data-reveal="">
+        <div class="feat-card">
           <div class="num">04</div>
           <h3>Geavanceerde filters</h3>
           <p>Genre, uitzendstatus, titel zoeken — bij elke categorie, zodat je precies vindt wat je zoekt.</p>
         </div>
-        <div class="feat-card feat-wide" data-reveal="">
+        <div class="feat-card">
           <div class="num">05</div>
-          <h3>AI &amp; Aanbevelingen voor komende releases</h3>
-          <p>Aangedreven door AI: zoeken in natuurlijke taal en slimme aanbevelingen voor aankomende releases en titels.</p>
+          <h3>Zoeken en suggesties</h3>
+          <p>Zoek in gewone taal en krijg suggesties uit de komende releases, op basis van wat je al volgt.</p>
         </div>
+      </div>
+      <div class="feat-shots" aria-hidden="true">
+        <img src="/img/shot-feed.png" alt="" loading="lazy">
+        <img src="/img/shot-calendrier.png" alt="" loading="lazy">
+        <img src="/img/shot-maliste.png" alt="" loading="lazy">
+      </div>
     </div>
   </section>
 
   <section id="faq-fr" class="lang-panel lang-panel-fr">
     <div class="section-head">
       <p class="kicker">Questions fréquentes</p>
-      <h2>Ce qu’on nous demande le plus.</h2>
+      <h2>Ce qu’on nous demande le plus</h2>
     </div>
     <div class="faq-list">
         <details class="faq-item">
@@ -1863,7 +1960,7 @@ It sounds like a dream scenario that…</p>
         </details>
         <details class="faq-item">
           <summary>D'où viennent les données ?<span class="chev" aria-hidden="true"></span></summary>
-          <p>Les épisodes d'anime viennent d'AniList et de MyAnimeList (Jikan), les chapitres de manga/manhwa/manhua/webtoon de MangaDex, les films de TMDB, les séries de TVMaze et les jeux de RAWG.</p>
+          <p>Les épisodes d'anime viennent d'AniList et de MyAnimeList (Jikan), les chapitres de manga/manhwa/manhua/webtoon de MangaDex, les films de TMDB, les séries de TMDB et TVMaze, et les jeux d'IGDB.</p>
         </details>
         <details class="faq-item">
           <summary>Comment supprimer mon compte ?<span class="chev" aria-hidden="true"></span></summary>
@@ -1882,7 +1979,7 @@ It sounds like a dream scenario that…</p>
   <section id="faq-en" class="lang-panel lang-panel-en">
     <div class="section-head">
       <p class="kicker">Frequently asked</p>
-      <h2>What people ask us the most.</h2>
+      <h2>What people ask us the most</h2>
     </div>
     <div class="faq-list">
         <details class="faq-item">
@@ -1919,7 +2016,7 @@ It sounds like a dream scenario that…</p>
         </details>
         <details class="faq-item">
           <summary>Where does the data come from?<span class="chev" aria-hidden="true"></span></summary>
-          <p>Anime episodes come from AniList and MyAnimeList (Jikan), manga/manhwa/manhua/webtoon chapters from MangaDex, movies from TMDB, series from TVMaze, and games from RAWG.</p>
+          <p>Anime episodes come from AniList and MyAnimeList (Jikan), manga/manhwa/manhua/webtoon chapters from MangaDex, movies from TMDB, series from TMDB and TVMaze, and games from IGDB.</p>
         </details>
         <details class="faq-item">
           <summary>How do I delete my account?<span class="chev" aria-hidden="true"></span></summary>
@@ -1938,7 +2035,7 @@ It sounds like a dream scenario that…</p>
   <section id="faq" class="lang-panel lang-panel-nl">
     <div class="section-head">
       <p class="kicker">Veelgestelde vragen</p>
-      <h2>Wat we het meest gevraagd krijgen.</h2>
+      <h2>Wat we het meest gevraagd krijgen</h2>
     </div>
     <div class="faq-list">
         <details class="faq-item">
@@ -1975,7 +2072,7 @@ It sounds like a dream scenario that…</p>
         </details>
         <details class="faq-item">
           <summary>Waar komen de gegevens vandaan?<span class="chev" aria-hidden="true"></span></summary>
-          <p>Anime-episodes komen van AniList en MyAnimeList (Jikan), manga/manhwa/manhua/webtoon-hoofdstukken van MangaDex, films van TMDB, series van TVMaze en games van RAWG.</p>
+          <p>Anime-episodes komen van AniList en MyAnimeList (Jikan), manga/manhwa/manhua/webtoon-hoofdstukken van MangaDex, films van TMDB, series van TMDB en TVMaze, en games van IGDB.</p>
         </details>
         <details class="faq-item">
           <summary>Hoe verwijder ik mijn account?<span class="chev" aria-hidden="true"></span></summary>
@@ -1994,33 +2091,27 @@ It sounds like a dream scenario that…</p>
 
   <section class="join lang-panel lang-panel-fr">
     <div class="join-card">
-      <h2>Rejoignez TSUGI</h2>
-      <p>Une seule bibliothèque pour tout ce que vous suivez.</p>
+      <div><h2>Rejoignez TSUGI</h2><p>Une seule liste pour tout ce que vous attendez</p></div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.tsugi.android">Voir sur Google Play</a>
-        <span class="btn btn-soon" aria-disabled="true">App Store — bientôt</span>
         <a class="btn btn-ghost" href="mailto:contact-tsugi@stud-in.be">Nous contacter</a>
       </div>
     </div>
   </section>
   <section class="join lang-panel lang-panel-en">
     <div class="join-card">
-      <h2>Join TSUGI</h2>
-      <p>One library for everything you follow.</p>
+      <div><h2>Join TSUGI</h2><p>One list for everything you're waiting for</p></div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.tsugi.android">Get it on Google Play</a>
-        <span class="btn btn-soon" aria-disabled="true">App Store — coming soon</span>
         <a class="btn btn-ghost" href="mailto:contact-tsugi@stud-in.be">Contact us</a>
       </div>
     </div>
   </section>
   <section class="join lang-panel lang-panel-nl">
     <div class="join-card">
-      <h2>Word deel van TSUGI</h2>
-      <p>Eén bibliotheek voor alles wat je volgt.</p>
+      <div><h2>Word deel van TSUGI</h2><p>Eén lijst voor alles waar je op wacht</p></div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.tsugi.android">Verkrijgbaar via Google Play</a>
-        <span class="btn btn-soon" aria-disabled="true">App Store — binnenkort</span>
         <a class="btn btn-ghost" href="mailto:contact-tsugi@stud-in.be">Contacteer ons</a>
       </div>
     </div>

@@ -25,6 +25,13 @@
   function listPath(kind, page) {
     return base + (kind && kind !== 'all' ? KIND_SLUG[kind] + '/' : '') + (page > 1 ? page + '/' : '');
   }
+  // Signature: release-calendar countdown, "J-12" (D-12 in English and Dutch); same as build.js.
+  function countdown(iso) {
+    if (!iso) return '';
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var n = Math.round((new Date(iso + 'T00:00:00') - today) / 86400000);
+    return n >= 0 ? (C.lang === 'fr' ? 'J-' : 'D-') + n : '';
+  }
   function poster(it) {
     if (it.poster) { var img = node('img'); img.src = it.poster; img.alt = it.title; img.loading = 'lazy'; return img; }
     return node('div', 'cat-card-fallback', (it.title || '?').charAt(0).toUpperCase());
@@ -67,7 +74,11 @@
       card.appendChild(node('span', 'idx', String((page - 1) * PER_PAGE + i + 1).padStart(2, '0')));
       card.appendChild(node('h3', '', it.title));
       card.appendChild(poster(it));
-      card.appendChild(node('p', 'release-date', it.date[C.lang] || it.date.fr));
+      var date = node('p', 'release-date');
+      var cd = countdown(it.iso);
+      if (cd) date.appendChild(node('span', 'cd', cd));
+      date.appendChild(document.createTextNode(it.date[C.lang] || it.date.fr));
+      card.appendChild(date);
       if (it.blurb) card.appendChild(node('p', 'blurb', it.blurb.length > 140 ? it.blurb.slice(0, 140) + '…' : it.blurb));
       grid.appendChild(card);
     });
@@ -120,7 +131,11 @@
     var info = node('div', 'fiche-info');
     info.appendChild(node('span', 'pill', t.cats[C.cat]));
     info.appendChild(node('h1', '', it.title));
-    info.appendChild(node('p', 'release-date', it.date[C.lang] || it.date.fr));
+    var fdate = node('p', 'release-date');
+    var fcd = countdown(it.iso);
+    if (fcd) { fdate.appendChild(node('span', 'cd', fcd)); fdate.appendChild(document.createTextNode('  ')); }
+    fdate.appendChild(document.createTextNode(it.date[C.lang] || it.date.fr));
+    info.appendChild(fdate);
     if (it.blurb) { info.appendChild(node('h2', 'fiche-h2', t.synopsis)); info.appendChild(node('p', 'fiche-blurb', it.blurb)); }
     if (it.world && it.world.length) renderWorld(it, info);
     var actions = node('div', 'fiche-actions');

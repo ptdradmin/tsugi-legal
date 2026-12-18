@@ -29,34 +29,34 @@ const sid = (name, lang) => lang === CUR ? name : `${name}-${lang}`;
 const T = {
   fr: {
     nav: ['Catégories', 'Fonctionnalités', 'FAQ', 'Confidentialité'],
-    heroKicker: 'TSUGI — ce qui arrive',
-    heroTitle: ['Tout ce que vous suivez.', 'Un seul endroit.'],
-    heroBody: "Animes, mangas, manhwas, manhuas, webtoons, séries, dramas, films et jeux vidéo — une seule bibliothèque, des alertes de sortie, et une synchronisation entre tous vos appareils.",
-    heroStat: '9 catégories, une seule app',
+    heroTitle: ['Toutes vos prochaines sorties,', 'dans une seule liste'],
+    heroBody: "Anime, manga, manhwa, manhua, webtoons, séries, dramas, films et jeux. TSUGI montre ce qui sort et quand, et vous prévient le jour de la sortie.",
+    heroNote: 'Gratuit sur Android · App Store bientôt',
+    progTitle: 'Prochaines sorties', progNote: 'mis à jour chaque jour', cdPrefix: 'J-',
     ctaPlay: 'Voir sur Google Play', appStoreSoon: 'App Store — bientôt', ctaCats: 'Voir les catégories',
-    catsKicker: 'Neuf mondes, un seul hub', catsTitle: 'Arrêtez de jongler entre dix applications.',
-    catsBody: "Chaque catégorie a son propre univers de fans — et sa propre app dédiée. TSUGI les réunit toutes, avec les mêmes outils de suivi partout.",
+    catsKicker: 'Catégories', catsTitle: 'Neuf catégories, un seul calendrier',
+    catsBody: "Chaque univers a ses sources et ses dates. TSUGI les rassemble et les suit avec les mêmes outils.",
     cats: {
-      anime: ['Anime', 'Saisons, films et OAV suivis épisode par épisode.'],
-      manga: ['Manga', 'Chapitres lus, séries en cours ou terminées.'],
-      manhwa: ['Manhwa', "Webtoons coréens, du one-shot à la série longue."],
-      manhua: ['Manhua', 'Bande dessinée chinoise, cultivation et fantasy.'],
-      webtoon: ['Webtoon', 'Format vertical, mise à jour au fil des sorties.'],
-      series: ['Séries', "Renouvellements suivis, même quand une date change."],
-      drama: ['Dramas', 'K-drama, J-drama et C-drama, diffusion en cours.'],
-      movie: ['Films', "Sorties à venir, du festival à la salle obscure."],
-      game: ['Jeux', "Dates de sortie confirmées, jusqu'à plusieurs années."],
+      anime: ['Anime', 'Saisons, films et OAV, épisode par épisode'],
+      manga: ['Manga', 'Chapitres lus, séries en cours ou terminées'],
+      manhwa: ['Manhwa', 'Webtoons coréens, du one-shot à la série longue'],
+      manhua: ['Manhua', 'Bande dessinée chinoise, cultivation et fantasy'],
+      webtoon: ['Webtoon', 'Format vertical, au fil des sorties'],
+      series: ['Séries', 'Renouvellements suivis, même quand une date change'],
+      drama: ['Dramas', 'Séries et films coréens, japonais et chinois'],
+      movie: ['Films', 'Au cinéma et en streaming, en Belgique et en France'],
+      game: ['Jeux', "Dates confirmées, jusqu'à plusieurs années à l'avance"],
     },
-    upcomingLabel: 'À venir', popularLabel: 'Populaire', seeMore: 'Voir plus', backCat: 'Toute la catégorie', synopsis: 'Synopsis', source: 'Voir la source', follow: 'Suivre dans l’app', notFound: 'Annonce introuvable.', world: 'Sorties dans le monde', worldNote: 'Date de première sortie dans chaque pays.', continents: { eu: 'Europe', am: 'Amériques', as: 'Asie', oc: 'Océanie', af: 'Afrique & Moyen-Orient' }, kinds: { cinema: 'Au cinéma', streaming: 'En streaming', series: 'Séries', film: 'Films' }, filterAll: 'Tout', backHome: 'Accueil', prev: 'Précédent', next: 'Suivant', pageOf: 'Page {p} sur {n}', emptyCat: 'Aucune annonce pour le moment.',
-    featKicker: 'Pourquoi TSUGI', featTitle: "Pensé pour qu'on ne rate plus une sortie.",
+    upcomingLabel: 'À venir', popularLabel: 'Populaire', seeMore: 'Voir plus', backCat: 'Toute la catégorie', synopsis: 'Synopsis', source: 'Voir la source', follow: 'Suivre dans l’app', notFound: 'Annonce introuvable.', world: 'Sorties dans le monde', worldNote: 'Date de première sortie dans chaque pays', continents: { eu: 'Europe', am: 'Amériques', as: 'Asie', oc: 'Océanie', af: 'Afrique & Moyen-Orient' }, kinds: { cinema: 'Au cinéma', streaming: 'En streaming', series: 'Séries', film: 'Films' }, filterAll: 'Tout', backHome: 'Accueil', prev: 'Précédent', next: 'Suivant', pageOf: 'Page {p} sur {n}', emptyCat: 'Aucune annonce pour le moment.',
+    featKicker: "L'app", featTitle: 'Pour ne plus rater une sortie',
     feats: [
       ['Alertes de sortie', "Un nouvel épisode, chapitre ou une nouvelle saison sort ? TSUGI vous notifie directement, sans avoir à vérifier dix sites."],
       ['Bibliothèque personnelle', "Progression épisode par épisode ou chapitre par chapitre, statut de suivi et note sur 5 étoiles pour chaque titre."],
       ['Synchronisé partout', "Votre liste vous suit d'un appareil à l'autre, en continu, sans rien faire de plus."],
       ['Filtres avancés', "Genre, statut de diffusion, recherche par titre — sur chaque catégorie, pour retrouver exactement ce que vous cherchez."],
-      ['IA & Recommandations de sorties', "Alimenté par l'IA : recherche en langage naturel et recommandations intelligentes des sorties et nouveautés à venir."],
+      ['Recherche et suggestions', "Cherchez en langage courant et recevez des suggestions parmi les sorties à venir, selon ce que vous suivez déjà."],
     ],
-    faqKicker: 'Questions fréquentes', faqTitle: 'Ce qu’on nous demande le plus.',
+    faqKicker: 'Questions fréquentes', faqTitle: 'Ce qu’on nous demande le plus',
     faqs: [
       ['Est-ce que TSUGI est gratuit ?', "Oui. Toutes les fonctions essentielles (flux, calendrier, suivi, recherche, Top 100) sont gratuites. Un abonnement Premium facultatif est proposé pour soutenir le projet."],
       ['Ai-je besoin d’un compte ?', "Non, l'app fonctionne en mode invité. Un compte gratuit sert uniquement à synchroniser votre liste entre appareils et à voter au Top 100."],
@@ -66,45 +66,45 @@ const T = {
       ['Comment fonctionne le Top 100 ?', "C'est un classement communautaire : chaque utilisateur connecté peut voter une fois par titre. Les compteurs sont mis à jour en temps réel via Supabase."],
       ["L'application fonctionne-t-elle hors connexion ?", "Votre liste suivie et vos réglages restent accessibles hors ligne. La recherche, le calendrier et l'actualité nécessitent une connexion internet."],
       ['Mes données sont-elles en sécurité ?', "Oui : stockage local chiffré (AES-256), transferts en HTTPS, et isolation par utilisateur (RLS) côté serveur. Aucune publicité ni traqueur."],
-      ["D'où viennent les données ?", "Les épisodes d'anime viennent d'AniList et de MyAnimeList (Jikan), les chapitres de manga/manhwa/manhua/webtoon de MangaDex, les films de TMDB, les séries de TVMaze et les jeux de RAWG."],
+      ["D'où viennent les données ?", "Les épisodes d'anime viennent d'AniList et de MyAnimeList (Jikan), les chapitres de manga/manhwa/manhua/webtoon de MangaDex, les films de TMDB, les séries de TMDB et TVMaze, et les jeux d'IGDB."],
       ['Comment supprimer mon compte ?', "Depuis Réglages › Compte › Supprimer le compte. Toutes vos données (liste, votes, abonnement) sont définitivement effacées de nos serveurs."],
       ['Comment activer les notifications ?', "Dans Réglages › Notifications, activez les alertes souhaitées et accordez la permission Android. TSUGI vérifie alors périodiquement les nouveautés de vos titres suivis."],
       ['Comment souscrire ou résilier le Premium ?', "Depuis Réglages › Premium (vous devez être connecté). La résiliation se fait à tout moment depuis Google Play › Abonnements ; l'abonnement reste actif jusqu'à la fin de la période payée."],
     ],
-    joinTitle: 'Rejoignez TSUGI', joinBody: 'Une seule bibliothèque pour tout ce que vous suivez.',
+    joinTitle: 'Rejoignez TSUGI', joinBody: 'Une seule liste pour tout ce que vous attendez',
     ctaContact: 'Nous contacter',
     footLinks: ['FAQ', 'Politique de confidentialité', 'Conditions d’utilisation'],
   },
   en: {
     nav: ['Categories', 'Features', 'FAQ', 'Privacy'],
-    heroKicker: "TSUGI — what's coming",
-    heroTitle: ['Everything you follow.', 'One place.'],
-    heroBody: "Anime, manga, manhwa, manhua, webtoons, series, dramas, movies and video games — one library, release alerts, and sync across all your devices.",
-    heroStat: '9 categories, one app',
+    heroTitle: ["Every release you're waiting for,", 'in one list'],
+    heroBody: "Anime, manga, manhwa, manhua, webtoons, series, dramas, movies and games. TSUGI shows what comes out and when, and tells you on release day.",
+    heroNote: 'Free on Android · App Store coming soon',
+    progTitle: 'Coming up', progNote: 'updated daily', cdPrefix: 'D-',
     ctaPlay: 'Get it on Google Play', appStoreSoon: 'App Store — coming soon', ctaCats: 'View categories',
-    catsKicker: 'Nine worlds, one hub', catsTitle: 'Stop juggling ten different apps.',
-    catsBody: "Every category has its own fandom — and its own dedicated app. TSUGI brings them all together, with the same tracking tools everywhere.",
+    catsKicker: 'Categories', catsTitle: 'Nine categories, one calendar',
+    catsBody: "Every fandom has its own sources and dates. TSUGI brings them together and tracks them with the same tools.",
     cats: {
-      anime: ['Anime', 'Seasons, movies and OVAs tracked episode by episode.'],
-      manga: ['Manga', 'Chapters read, series ongoing or completed.'],
-      manhwa: ['Manhwa', 'Korean webtoons, from one-shots to long-running series.'],
-      manhua: ['Manhua', 'Chinese comics, cultivation and fantasy.'],
-      webtoon: ['Webtoon', 'Vertical format, updated as new episodes drop.'],
-      series: ['Series', 'Renewals tracked, even when a date changes.'],
-      drama: ['Dramas', 'K-drama, J-drama and C-drama, currently airing.'],
-      movie: ['Movies', 'Upcoming releases, from festival premieres to theaters.'],
-      game: ['Games', 'Confirmed release dates, even years out.'],
+      anime: ['Anime', 'Seasons, movies and OVAs, episode by episode'],
+      manga: ['Manga', 'Chapters read, series ongoing or completed'],
+      manhwa: ['Manhwa', 'Korean webtoons, from one-shots to long series'],
+      manhua: ['Manhua', 'Chinese comics, cultivation and fantasy'],
+      webtoon: ['Webtoon', 'Vertical format, as new episodes drop'],
+      series: ['Series', 'Renewals tracked, even when a date changes'],
+      drama: ['Dramas', 'Korean, Japanese and Chinese series and films'],
+      movie: ['Movies', 'In cinemas and on streaming, in Belgium and France'],
+      game: ['Games', 'Confirmed dates, even years ahead'],
     },
-    upcomingLabel: 'Upcoming', popularLabel: 'Popular', seeMore: 'See more', backCat: 'Whole category', synopsis: 'Synopsis', source: 'View source', follow: 'Follow it in the app', notFound: 'Announcement not found.', world: 'Release around the world', worldNote: 'First release date in each country.', continents: { eu: 'Europe', am: 'Americas', as: 'Asia', oc: 'Oceania', af: 'Africa & Middle East' }, kinds: { cinema: 'In cinemas', streaming: 'Streaming', series: 'Series', film: 'Films' }, filterAll: 'All', backHome: 'Home', prev: 'Previous', next: 'Next', pageOf: 'Page {p} of {n}', emptyCat: 'Nothing announced yet.',
-    featKicker: 'Why TSUGI', featTitle: 'Built so you never miss a release again.',
+    upcomingLabel: 'Upcoming', popularLabel: 'Popular', seeMore: 'See more', backCat: 'Whole category', synopsis: 'Synopsis', source: 'View source', follow: 'Follow it in the app', notFound: 'Announcement not found.', world: 'Release around the world', worldNote: 'First release date in each country', continents: { eu: 'Europe', am: 'Americas', as: 'Asia', oc: 'Oceania', af: 'Africa & Middle East' }, kinds: { cinema: 'In cinemas', streaming: 'Streaming', series: 'Series', film: 'Films' }, filterAll: 'All', backHome: 'Home', prev: 'Previous', next: 'Next', pageOf: 'Page {p} of {n}', emptyCat: 'Nothing announced yet.',
+    featKicker: 'The app', featTitle: 'So you never miss a release',
     feats: [
       ['Release alerts', 'A new episode, chapter, or season drops? TSUGI notifies you directly — no need to check ten different sites.'],
       ['Personal library', 'Episode-by-episode or chapter-by-chapter progress, tracking status, and a 5-star rating for every title.'],
       ['Synced everywhere', 'Your list follows you from one device to the next, automatically, with nothing extra to do.'],
       ['Advanced filters', "Genre, airing status, title search — on every category, so you find exactly what you're looking for."],
-      ['AI & Upcoming Release Recommendations', 'AI-powered natural language search and smart recommendations for upcoming releases and new titles.'],
+      ['Search and suggestions', 'Search in plain words and get suggestions among upcoming releases, based on what you already follow.'],
     ],
-    faqKicker: 'Frequently asked', faqTitle: 'What people ask us the most.',
+    faqKicker: 'Frequently asked', faqTitle: 'What people ask us the most',
     faqs: [
       ['Is TSUGI free?', 'Yes. All the essential features (feed, calendar, tracking, search, Top 100) are free. An optional Premium subscription is available to support the project.'],
       ['Do I need an account?', 'No, the app works in guest mode. A free account is only needed to sync your list across devices and to vote in the Top 100.'],
@@ -114,45 +114,45 @@ const T = {
       ['How does the Top 100 work?', "It's a community ranking: every signed-in user can vote once per title. Counts update in real time via Supabase."],
       ['Does the app work offline?', 'Your tracked list and settings stay available offline. Search, calendar, and news require an internet connection.'],
       ['Is my data safe?', 'Yes: encrypted local storage (AES-256), HTTPS transfers, and per-user isolation (RLS) server-side. No ads, no trackers.'],
-      ['Where does the data come from?', 'Anime episodes come from AniList and MyAnimeList (Jikan), manga/manhwa/manhua/webtoon chapters from MangaDex, movies from TMDB, series from TVMaze, and games from RAWG.'],
+      ['Where does the data come from?', 'Anime episodes come from AniList and MyAnimeList (Jikan), manga/manhwa/manhua/webtoon chapters from MangaDex, movies from TMDB, series from TMDB and TVMaze, and games from IGDB.'],
       ['How do I delete my account?', 'From Settings › Account › Delete account. All your data (list, votes, subscription) is permanently erased from our servers.'],
       ['How do I enable notifications?', 'In Settings › Notifications, turn on the alerts you want and grant the Android permission. TSUGI then periodically checks for updates on your tracked titles.'],
       ['How do I subscribe or cancel Premium?', "From Settings › Premium (you need to be signed in). Cancel anytime from Google Play › Subscriptions; your subscription stays active until the end of the paid period."],
     ],
-    joinTitle: 'Join TSUGI', joinBody: 'One library for everything you follow.',
+    joinTitle: 'Join TSUGI', joinBody: "One list for everything you're waiting for",
     ctaContact: 'Contact us',
     footLinks: ['FAQ', 'Privacy Policy', 'Terms of Use'],
   },
   nl: {
     nav: ['Categorieën', 'Functies', 'FAQ', 'Privacy'],
-    heroKicker: 'TSUGI — wat eraan komt',
-    heroTitle: ['Alles wat je volgt.', 'Eén plek.'],
-    heroBody: 'Anime, manga, manhwa, manhua, webtoons, series, dramas, films en games — één bibliotheek, releasemeldingen, en synchronisatie op al je apparaten.',
-    heroStat: '9 categorieën, één app',
+    heroTitle: ['Al je komende releases,', 'in één lijst'],
+    heroBody: 'Anime, manga, manhwa, manhua, webtoons, series, dramas, films en games. TSUGI toont wat er uitkomt en wanneer, en laat het je weten op de dag zelf.',
+    heroNote: 'Gratis op Android · App Store binnenkort',
+    progTitle: 'Binnenkort', progNote: 'dagelijks bijgewerkt', cdPrefix: 'D-',
     ctaPlay: 'Verkrijgbaar via Google Play', appStoreSoon: 'App Store — binnenkort', ctaCats: 'Bekijk categorieën',
-    catsKicker: 'Negen werelden, één hub', catsTitle: 'Stop met jongleren tussen tien apps.',
-    catsBody: 'Elke categorie heeft zijn eigen fandom — en zijn eigen app. TSUGI brengt ze allemaal samen, met overal dezelfde volgtools.',
+    catsKicker: 'Categorieën', catsTitle: 'Negen categorieën, één kalender',
+    catsBody: 'Elke fandom heeft eigen bronnen en data. TSUGI brengt ze samen en volgt ze met dezelfde tools.',
     cats: {
-      anime: ['Anime', "Seizoenen, films en OVA's, episode per episode gevolgd."],
-      manga: ['Manga', 'Gelezen hoofdstukken, lopende of afgeronde series.'],
-      manhwa: ['Manhwa', 'Koreaanse webtoons, van oneshot tot langlopende serie.'],
-      manhua: ['Manhua', 'Chinese strips, cultivation en fantasy.'],
-      webtoon: ['Webtoon', 'Verticaal formaat, bijgewerkt bij elke nieuwe release.'],
-      series: ['Series', 'Verlengingen gevolgd, ook als een datum verandert.'],
-      drama: ['Dramas', 'K-drama, J-drama en C-drama, nu in uitzending.'],
-      movie: ['Films', 'Aankomende releases, van festival tot bioscoop.'],
-      game: ['Games', 'Bevestigde releasedata, zelfs jaren vooruit.'],
+      anime: ['Anime', "Seizoenen, films en OVA's, episode per episode"],
+      manga: ['Manga', 'Gelezen hoofdstukken, lopende of afgeronde series'],
+      manhwa: ['Manhwa', 'Koreaanse webtoons, van oneshot tot lange serie'],
+      manhua: ['Manhua', 'Chinese strips, cultivation en fantasy'],
+      webtoon: ['Webtoon', 'Verticaal formaat, bij elke nieuwe release'],
+      series: ['Series', 'Verlengingen gevolgd, ook als een datum verandert'],
+      drama: ['Dramas', 'Koreaanse, Japanse en Chinese series en films'],
+      movie: ['Films', 'In de bioscoop en op streaming, in België en Frankrijk'],
+      game: ['Games', 'Bevestigde data, zelfs jaren vooruit'],
     },
-    upcomingLabel: 'Binnenkort', popularLabel: 'Populair', seeMore: 'Meer zien', backCat: 'Hele categorie', synopsis: 'Synopsis', source: 'Bron bekijken', follow: 'Volg het in de app', notFound: 'Aankondiging niet gevonden.', world: 'Releases wereldwijd', worldNote: 'Eerste releasedatum per land.', continents: { eu: 'Europa', am: 'Amerika', as: 'Azië', oc: 'Oceanië', af: 'Afrika & Midden-Oosten' }, kinds: { cinema: 'In de bioscoop', streaming: 'Streaming', series: 'Series', film: 'Films' }, filterAll: 'Alles', backHome: 'Home', prev: 'Vorige', next: 'Volgende', pageOf: 'Pagina {p} van {n}', emptyCat: 'Nog niets aangekondigd.',
-    featKicker: 'Waarom TSUGI', featTitle: 'Gemaakt zodat je nooit meer een release mist.',
+    upcomingLabel: 'Binnenkort', popularLabel: 'Populair', seeMore: 'Meer zien', backCat: 'Hele categorie', synopsis: 'Synopsis', source: 'Bron bekijken', follow: 'Volg het in de app', notFound: 'Aankondiging niet gevonden.', world: 'Releases wereldwijd', worldNote: 'Eerste releasedatum per land', continents: { eu: 'Europa', am: 'Amerika', as: 'Azië', oc: 'Oceanië', af: 'Afrika & Midden-Oosten' }, kinds: { cinema: 'In de bioscoop', streaming: 'Streaming', series: 'Series', film: 'Films' }, filterAll: 'Alles', backHome: 'Home', prev: 'Vorige', next: 'Volgende', pageOf: 'Pagina {p} van {n}', emptyCat: 'Nog niets aangekondigd.',
+    featKicker: 'De app', featTitle: 'Zodat je nooit meer een release mist',
     feats: [
       ['Releasemeldingen', 'Een nieuwe episode, hoofdstuk of seizoen verschijnt? TSUGI stuurt je direct een melding — geen tien sites meer checken.'],
       ['Persoonlijke bibliotheek', 'Voortgang per episode of hoofdstuk, volgstatus en een beoordeling van 5 sterren per titel.'],
       ['Overal gesynchroniseerd', 'Je lijst volgt je van het ene apparaat naar het andere, automatisch, zonder extra moeite.'],
       ['Geavanceerde filters', 'Genre, uitzendstatus, titel zoeken — bij elke categorie, zodat je precies vindt wat je zoekt.'],
-      ['AI & Aanbevelingen voor komende releases', 'Aangedreven door AI: zoeken in natuurlijke taal en slimme aanbevelingen voor aankomende releases en titels.'],
+      ['Zoeken en suggesties', 'Zoek in gewone taal en krijg suggesties uit de komende releases, op basis van wat je al volgt.'],
     ],
-    faqKicker: 'Veelgestelde vragen', faqTitle: 'Wat we het meest gevraagd krijgen.',
+    faqKicker: 'Veelgestelde vragen', faqTitle: 'Wat we het meest gevraagd krijgen',
     faqs: [
       ['Is TSUGI gratis?', 'Ja. Alle essentiële functies (feed, kalender, volgen, zoeken, Top 100) zijn gratis. Een optioneel Premium-abonnement is beschikbaar om het project te steunen.'],
       ['Heb ik een account nodig?', 'Nee, de app werkt in gastmodus. Een gratis account is alleen nodig om je lijst tussen apparaten te synchroniseren en te stemmen in de Top 100.'],
@@ -162,12 +162,12 @@ const T = {
       ['Hoe werkt de Top 100?', 'Het is een community-ranking: elke ingelogde gebruiker kan één keer per titel stemmen. Tellers worden in realtime bijgewerkt via Supabase.'],
       ['Werkt de app offline?', 'Je volglijst en instellingen blijven offline beschikbaar. Zoeken, kalender en nieuws vereisen een internetverbinding.'],
       ['Zijn mijn gegevens veilig?', 'Ja: versleutelde lokale opslag (AES-256), HTTPS-overdracht, en isolatie per gebruiker (RLS) op de server. Geen advertenties, geen trackers.'],
-      ['Waar komen de gegevens vandaan?', 'Anime-episodes komen van AniList en MyAnimeList (Jikan), manga/manhwa/manhua/webtoon-hoofdstukken van MangaDex, films van TMDB, series van TVMaze en games van RAWG.'],
+      ['Waar komen de gegevens vandaan?', 'Anime-episodes komen van AniList en MyAnimeList (Jikan), manga/manhwa/manhua/webtoon-hoofdstukken van MangaDex, films van TMDB, series van TMDB en TVMaze, en games van IGDB.'],
       ['Hoe verwijder ik mijn account?', 'Via Instellingen › Account › Account verwijderen. Al je gegevens (lijst, stemmen, abonnement) worden definitief van onze servers gewist.'],
       ['Hoe activeer ik meldingen?', 'Zet in Instellingen › Meldingen de gewenste meldingen aan en geef de Android-toestemming. TSUGI controleert dan periodiek op nieuws over je gevolgde titels.'],
       ['Hoe neem of zeg ik Premium op?', 'Via Instellingen › Premium (je moet ingelogd zijn). Opzeggen kan op elk moment via Google Play › Abonnementen; het abonnement blijft actief tot het einde van de betaalde periode.'],
     ],
-    joinTitle: 'Word deel van TSUGI', joinBody: 'Eén bibliotheek voor alles wat je volgt.',
+    joinTitle: 'Word deel van TSUGI', joinBody: 'Eén lijst voor alles waar je op wacht',
     ctaContact: 'Contacteer ons',
     footLinks: ['FAQ', 'Privacybeleid', 'Gebruiksvoorwaarden'],
   },
@@ -191,23 +191,17 @@ function heroHtml(lang) {
   return `
   <section class="hero lang-panel lang-panel-${lang}">
     <div class="hero-copy">
-      <p class="kicker"><span class="glyph">次</span> ${esc(t.heroKicker)}</p>
-      <h1>${esc(t.heroTitle[0])}<br><span class="grad">${esc(t.heroTitle[1])}</span></h1>
+      <h1>${esc(t.heroTitle[0])}<br><span class="second">${esc(t.heroTitle[1])}</span></h1>
       <p class="hero-body">${esc(t.heroBody)}</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.tsugi.android">${esc(t.ctaPlay)}</a>
-        <span class="btn btn-soon" aria-disabled="true">${esc(t.appStoreSoon)}</span>
         <a class="btn btn-ghost" href="#${sid('categories', lang)}">${esc(t.ctaCats)}</a>
       </div>
-      <div class="social-proof">
-        <div class="avatars" aria-hidden="true"><span></span><span></span><span></span></div>
-        <span>${esc(t.heroStat)}</span>
-      </div>
+      <p class="hero-note">${esc(t.heroNote)}</p>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <img class="phone phone-a" src="/img/shot-feed.png" alt="" loading="eager">
-      <img class="phone phone-b" src="/img/shot-calendrier.png" alt="" loading="eager">
-      <img class="phone phone-c" src="/img/shot-maliste.png" alt="" loading="eager">
+    <div class="programme" data-reveal>
+      <div class="programme-head"><h2>${esc(t.progTitle)}</h2><span>${esc(t.progNote)}</span></div>
+      <div class="prog-list" data-proglang="${lang}"></div>
     </div>
   </section>`;
 }
@@ -217,7 +211,7 @@ function categoriesHtml(lang) {
   const tiles = CATS.map(c => {
     const [name, desc] = t.cats[c.key];
     return `
-        <a class="cat-tile hue-${c.hue}" href="${catUrl(c.key, lang)}" data-reveal>
+        <a class="cat-tile" href="${catUrl(c.key, lang)}">
           <span class="cat-num">${c.num}</span>
           <h3>${esc(name)}</h3>
           <p>${esc(desc)}</p>
@@ -248,7 +242,7 @@ function categoriesHtml(lang) {
 function featuresHtml(lang) {
   const t = T[lang];
   const cards = t.feats.map((f, i) => `
-        <div class="feat-card${i === 4 ? ' feat-wide' : ''}" data-reveal>
+        <div class="feat-card">
           <div class="num">${String(i + 1).padStart(2, '0')}</div>
           <h3>${esc(f[0])}</h3>
           <p>${esc(f[1])}</p>
@@ -259,7 +253,14 @@ function featuresHtml(lang) {
       <p class="kicker">${esc(t.featKicker)}</p>
       <h2>${esc(t.featTitle)}</h2>
     </div>
-    <div class="feat-grid">${cards}
+    <div class="feat-layout">
+      <div class="feat-grid">${cards}
+      </div>
+      <div class="feat-shots" aria-hidden="true">
+        <img src="/img/shot-feed.png" alt="" loading="lazy">
+        <img src="/img/shot-calendrier.png" alt="" loading="lazy">
+        <img src="/img/shot-maliste.png" alt="" loading="lazy">
+      </div>
     </div>
   </section>`;
 }
@@ -287,11 +288,9 @@ function joinHtml(lang) {
   return `
   <section class="join lang-panel lang-panel-${lang}">
     <div class="join-card">
-      <h2>${esc(t.joinTitle)}</h2>
-      <p>${esc(t.joinBody)}</p>
+      <div><h2>${esc(t.joinTitle)}</h2><p>${esc(t.joinBody)}</p></div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.tsugi.android">${esc(t.ctaPlay)}</a>
-        <span class="btn btn-soon" aria-disabled="true">${esc(t.appStoreSoon)}</span>
         <a class="btn btn-ghost" href="mailto:contact-tsugi@stud-in.be">${esc(t.ctaContact)}</a>
       </div>
     </div>
@@ -321,15 +320,15 @@ return `<!DOCTYPE html><html lang="${cur}"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>TSUGI — Un hub, pas dix apps</title>
+<title>TSUGI — Les prochaines sorties anime, manga, séries, films et jeux</title>
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<meta name="description" content="Anime, manga, manhwa, manhua, webtoons, series, dramas, movies and video games — tracked, rated and updated in one place, on every device.">
+<meta name="description" content="TSUGI montre ce qui sort et quand : anime, manga, manhwa, manhua, webtoons, séries, dramas, films et jeux, avec une alerte le jour de la sortie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 ${style}
 </style>
@@ -402,7 +401,7 @@ fs.writeFileSync(new URL('../404.html', import.meta.url), `<!DOCTYPE html><html 
 <meta name="robots" content="noindex">
 <title>TSUGI — Page introuvable</title>
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>

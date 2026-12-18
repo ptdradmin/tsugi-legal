@@ -515,9 +515,57 @@ function itemDateLabel(item, category, lang) {
     : null;
   const dateFormatter = { fr: formatDateFR, en: formatDateEN, nl: formatDateNL }[lang];
   const when = (item.statusKey && STATUS_LABELS[lang][item.statusKey]) || partial || dateFormatter(date);
+  return `${itemKindLabel(item, category, lang)} · ${when}`;
+}
+
+// "Film · Netflix", "Drama · Série", "Anime": what it is, without the date.
+function itemKindLabel(item, category, lang) {
   const kind = item.releaseKind ? ` · ${(item.releaseKind === 'streaming' && item.platform) || KIND_LABELS[lang][item.releaseKind]}`
     : item.dramaKind ? ` · ${DRAMA_KIND_LABELS[lang][item.dramaKind]}` : '';
-  return `${CAT_LABELS[lang][category] || category}${kind} · ${when}`;
+  return `${CAT_LABELS[lang][category] || category}${kind}`;
+}
+
+// Signature: the release-calendar countdown, "J-12" (D-12 in English and Dutch). Rebuilt daily.
+const CD_PREFIX = { fr: 'J-', en: 'D-', nl: 'D-' };
+function daysUntil(iso) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  return Math.round((new Date(`${iso}T00:00:00`) - today) / 86400000);
+}
+function countdown(item, lang) {
+  const iso = itemFullDate(item);
+  if (!iso) return '';
+  const n = daysUntil(iso);
+  return n >= 0 ? `${CD_PREFIX[lang]}${n}` : '';
+}
+
+// The hero's "coming up" list: the soonest dated releases, at most two per category, posters only.
+function programmeHtml(categories, lang) {
+  const today = new Date().toISOString().slice(0, 10);
+  const dated = Object.entries(categories)
+    .filter(([k]) => !['manga', 'manhwa', 'manhua', 'webtoon'].includes(k))
+    .flatMap(([k, items]) => items.map(it => ({ it, k, d: itemFullDate(it) })))
+    .filter(x => x.d && x.d >= today && (x.it.poster_path || x.it.coverImage))
+    .sort((a, b) => a.d.localeCompare(b.d));
+  const perCat = {}, rows = [];
+  for (const x of dated) {
+    if ((perCat[x.k] || 0) >= 2) continue;
+    perCat[x.k] = (perCat[x.k] || 0) + 1;
+    rows.push(x);
+    if (rows.length === 6) break;
+  }
+  const locale = { fr: 'fr-FR', en: 'en-GB', nl: 'nl-NL' }[lang];
+  return rows.map(({ it, k, d }) => {
+    const date = new Date(`${d}T00:00:00`);
+    const month = date.toLocaleDateString(locale, { month: 'short' }).replace('.', '');
+    const title = it.title || it.name || it.romaji || '';
+    return `
+        <a class="prog-row" href="${itemPath(it, k, lang)}">
+          <span class="prog-date"><b>${date.getDate()}</b>${esc(month)}</span>
+          <img src="${it.poster_path || it.coverImage}" alt="" loading="lazy">
+          <span class="prog-title"><strong>${esc(title)}</strong><span>${esc(itemKindLabel(it, k, lang))}</span></span>
+          <span class="cd">${countdown(it, lang)}</span>
+        </a>`;
+  }).join('');
 }
 
 // Sort key for "soonest first"; unknown month/day sort last within their year, undated keeps rank order.
@@ -549,6 +597,7 @@ function toPublicItem(item, category) {
     poster: item.poster_path || item.coverImage || null,
     blurb: (item.overview || item.description || '').slice(0, 1500),
     url: sourceUrl(item, category),
+    ...(itemFullDate(item) ? { iso: itemFullDate(item) } : {}),
     ...(item.releaseKind || item.dramaKind ? { kind: item.releaseKind || item.dramaKind } : {}),
     ...(item.world ? { world: item.world.map(w => ({ c: w.country, d: w.date, k: w.kind, ...(w.platform ? { p: w.platform } : {}) })) } : {}),
     date: { fr: itemDateLabel(item, category, 'fr'), en: itemDateLabel(item, category, 'en'), nl: itemDateLabel(item, category, 'nl') },
@@ -574,7 +623,7 @@ function generateCategoryHTML(items, category, lang) {
         <span class="idx">${String(i+1).padStart(2,'0')}</span>
         <h3>${title}</h3>
         ${media}
-        <p class="release-date">${esc(itemDateLabel(item, category, lang))}</p>
+        <p class="release-date">${countdown(item, lang) ? `<span class="cd">${countdown(item, lang)}</span>` : ''}${esc(itemDateLabel(item, category, lang))}</p>
         <p class="blurb">${blurb.slice(0, 120)}${blurb.length > 120 ? '…' : ''}</p>
       </a>
     `;
@@ -632,6 +681,7 @@ async function main() {
   for (const lang of langs) {
     for (const [catKey, items] of Object.entries(categories)) {
       const sectionId = `.lang-panel-${lang}`;
+      if (catKey === 'movie') $(`.prog-list[data-proglang="${lang}"]`).html(programmeHtml(categories, lang));
       // Each category has its own strip/.cat-grid (data-catkey="movie"/"anime"/etc.) — grabbing
       // just the first .cat-grid in the section used to dump every category's cards into whichever
       // one happened to come first in the markup.
