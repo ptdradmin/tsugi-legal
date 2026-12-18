@@ -9,144 +9,53 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* Same tokens as the site (site-source/style.css): ink neutrals, the logo's orange as the only accent. */
   :root {
-    --void: #0b0b0f;
-    --panel: #17171d;
-    --panel-raised: #1f1f28;
-    --line: #2a2a35;
-    --ink: #f2f2f5;
-    --ink-dim: #b4b4c0;
-    --ink-faint: #7d7d8a;
-    --seal: #e3402c;
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --void: #f7f7f9;
-      --panel: #ffffff;
-      --panel-raised: #f0f0f3;
-      --line: #e2e2e8;
-      --ink: #16161c;
-      --ink-dim: #48485a;
-      --ink-faint: #7d7d8a;
-      --seal: #d6341f;
-    }
-  }
-  :root[data-theme="dark"] {
-    --void: #0b0b0f; --panel: #17171d; --panel-raised: #1f1f28; --line: #2a2a35;
-    --ink: #f2f2f5; --ink-dim: #b4b4c0; --ink-faint: #7d7d8a; --seal: #e3402c;
-  }
-  :root[data-theme="light"] {
-    --void: #f7f7f9; --panel: #ffffff; --panel-raised: #f0f0f3; --line: #e2e2e8;
-    --ink: #16161c; --ink-dim: #48485a; --ink-faint: #7d7d8a; --seal: #d6341f;
+    --bg: #0b0d14; --bg-1: #11141c;
+    --line: rgba(238,240,245,0.08);
+    --ink: #eef0f5; --ink-dim: #a3a9b8; --ink-faint: #7a8296;
+    --accent: #e2492d;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    background: var(--void);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
   }
-  header {
-    padding: 32px 20px 0;
-    max-width: 720px;
-    margin: 0 auto;
-  }
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--ink-faint);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 12px;
-  }
-  .back-link:hover { color: var(--seal); }
-  .brand {
-    display: flex;
-    align-items: baseline;
-    gap: 2px;
-    font-weight: 900;
-    font-size: 28px;
-    letter-spacing: -0.5px;
-  }
-  .brand .dot { color: var(--seal); }
-  .tagline {
-    color: var(--ink-faint);
-    font-size: 13px;
-    margin-top: 2px;
-  }
-  nav.lang-switch {
-    max-width: 720px;
-    margin: 24px auto 0;
-    padding: 0 20px;
-    display: flex;
-    gap: 8px;
-  }
+  header { max-width: 720px; margin: 0 auto; padding: 32px 24px 0; }
+  .back-link { display: inline-block; font-size: 13px; color: var(--ink-faint); text-decoration: none; margin-bottom: 24px; transition: color 160ms var(--ease); }
+  .back-link:hover { color: var(--ink); }
+  .brand { font-size: 20px; font-weight: 600; letter-spacing: 0.02em; }
+  .brand .dot { color: var(--accent); }
+  .tagline { font-size: 13px; color: var(--ink-faint); margin-top: 4px; }
+  nav.lang-switch { max-width: 720px; margin: 32px auto 0; padding: 0 24px; display: flex; gap: 20px; }
   nav.lang-switch label {
-    padding: 8px 16px;
-    border-radius: 20px;
-    border: 1px solid var(--line);
-    color: var(--ink-dim);
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    background: var(--panel);
-    user-select: none;
+    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; padding: 4px 0;
+    color: var(--ink-faint); cursor: pointer; user-select: none; transition: color 160ms var(--ease);
   }
-  input[type="radio"] { display: none; }
+  nav.lang-switch label:hover { color: var(--ink); }
+  input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
   #lang-fr:checked ~ nav.lang-switch label[for="lang-fr"],
   #lang-en:checked ~ nav.lang-switch label[for="lang-en"],
-  #lang-nl:checked ~ nav.lang-switch label[for="lang-nl"] {
-    background: var(--seal);
-    border-color: var(--seal);
-    color: #fff;
-  }
-  main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 24px 20px 80px;
-  }
+  #lang-nl:checked ~ nav.lang-switch label[for="lang-nl"] { color: var(--ink); box-shadow: inset 0 -1px 0 var(--accent); }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 24px 96px; }
   .panel { display: none; }
-  h1 {
-    font-size: 26px;
-    font-weight: 900;
-    margin: 0 0 4px;
-  }
-  .updated {
-    color: var(--ink-faint);
-    font-size: 13px;
-    margin: 0 0 28px;
-  }
-  h2 {
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--seal);
-    margin: 28px 0 8px;
-  }
-  p {
-    color: var(--ink-dim);
-    font-size: 15px;
-    margin: 0 0 4px;
-  }
-  a { color: var(--seal); }
   #lang-fr:checked ~ main #panel-fr,
   #lang-en:checked ~ main #panel-en,
-  #lang-nl:checked ~ main #panel-nl {
-    display: block;
-  }
-  footer {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0 20px 40px;
-    color: var(--ink-faint);
-    font-size: 12px;
-    border-top: 1px solid var(--line);
-    padding-top: 20px;
-  }
+  #lang-nl:checked ~ main #panel-nl { display: block; }
+  h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 48px); line-height: 1.05; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .updated { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--ink-faint); margin: 0 0 40px; }
+  h2 { font-size: 16px; font-weight: 500; color: var(--ink); margin: 40px 0 8px; }
+  p { color: var(--ink-dim); font-size: 15px; margin: 0 0 8px; max-width: 68ch; }
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  footer { max-width: 720px; margin: 0 auto; padding: 24px 24px 48px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 13px; }
   footer a { color: var(--ink-faint); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 <link rel="canonical" href="https://tsugi.stud-in.be/confidentialite/">
 </head>

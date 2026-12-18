@@ -193,7 +193,19 @@ async function fetchTMDBDramas() {
       overview: m.overview, poster_path: poster(m.poster_path), id: `m${m.id}`, tmdbId: m.id, popularity: m.popularity,
     }));
     // Series first (fewer of them), films fill the rest; then most popular first.
-    return [...series, ...movies].slice(0, CONFIG.FULL_LIMIT).sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+    const picked = [...series, ...movies].slice(0, CONFIG.FULL_LIMIT).sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+    // Still no Latin letters (no French or English title on TMDB): try its alternative titles, which
+    // sometimes hold the international name (デンジャラス -> Dangerous). Otherwise the original stays.
+    const latin = /[A-Za-z]/;
+    await Promise.all(picked.filter(x => !latin.test(x.title || x.name || '')).map(async x => {
+      try {
+        const id = x.tmdbType === 'movie' ? x.tmdbId : x.id;
+        const r = await (await fetch(`https://api.themoviedb.org/3/${x.tmdbType}/${id}/alternative_titles?api_key=${CONFIG.TMDB_API_KEY}`)).json();
+        const alt = (r.results || r.titles || []).map(a => a.title).find(t => latin.test(t || ''));
+        if (alt) { if (x.tmdbType === 'movie') x.title = alt; else x.name = alt; }
+      } catch (e) { /* keep the original title */ }
+    }));
+    return picked;
   } catch (e) {
     log('TMDB-DRAMA', `Error: ${e.message}`);
     return [];
