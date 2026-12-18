@@ -418,9 +418,9 @@ fs.writeFileSync(new URL('../404.html', import.meta.url), `<!DOCTYPE html><html 
 <script>
 var L = { en: ['This page no longer exists.', 'The announcement may already be out: TSUGI only keeps what is coming. Find the next releases by category.', 'Home', 'View categories'],
           nl: ['Deze pagina bestaat niet meer.', 'De aankondiging is misschien al uit: TSUGI bewaart alleen wat eraan komt. Bekijk de volgende releases per categorie.', 'Home', 'Bekijk categorieën'] };
-var m = location.pathname.match(/^\/(en|nl)\//);
-if (m) {
-  var t = L[m[1]]; document.documentElement.lang = m[1];
+var lang = location.pathname.split('/')[1];  // no regex: escapes do not survive this template literal
+if (L[lang]) {
+  var m = [0, lang], t = L[lang]; document.documentElement.lang = lang;
   document.getElementById('nf-title').textContent = t[0]; document.getElementById('nf-text').textContent = t[1];
   document.getElementById('nf-home').textContent = t[2]; document.getElementById('nf-home').href = '/' + m[1] + '/';
   document.getElementById('nf-cats').textContent = t[3]; document.getElementById('nf-cats').href = '/' + m[1] + '/#categories';
