@@ -283,7 +283,14 @@
 
   @media (max-width: 860px) {
     .site-nav { padding: 12px 18px; gap: 14px; }
-    .nav-links { display: none !important; }
+    /* Same specificity as the rule that shows the active language's menu, or it wins and the
+       menu stays on one line with the buttons — the page was 759px wide on a 375px phone. */
+    .nav-links, #lang-fr:checked ~ header .nav-links.lang-panel-fr,
+    #lang-en:checked ~ header .nav-links.lang-panel-en, #lang-nl:checked ~ header .nav-links.lang-panel-nl { display: none !important; }
+    .nav-right { gap: 8px; }
+    .lang-switch label, .lang-switch a { padding: 5px 9px; }
+    .btn-play { padding: 8px 12px; font-size: 12px; }
+    .cat-page { padding-top: 88px; }
     main { padding: 0 18px; }
     section { padding: 64px 0; }
     .hero { grid-template-columns: 1fr; padding-top: 32px; }
@@ -297,6 +304,25 @@
     .feat-card, .feat-wide { grid-column: span 1; }
     .join-card { padding: 48px 24px; }
   }
+  @media (max-width: 560px) {
+    /* Two cards per row: title, poster and date are enough; the summary only made them a wall of text. */
+    .cat-grid .blurb { display: none; }
+    .cat-card { padding: 10px; }
+    .cat-card h3 { font-size: 14px; min-height: 0; }
+    .page-grid { gap: 10px; }
+    .fiche-body { gap: 18px; }
+    .fiche-poster { max-width: 220px; }
+  }
+  @media (max-width: 420px) {
+    /* The hero already has the Google Play button: on the smallest phones the header keeps logo + language. */
+    .site-nav .btn-play { display: none; }
+  }
 
   [data-reveal] { animation: rise .5s ease both; }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* 404 */
+  .notfound { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-top: 100px; }
+  .notfound h1 { font-size: clamp(30px, 6vw, 48px); }
+  .notfound p { color: var(--ink-dim); max-width: 52ch; }
+  .notfound .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }

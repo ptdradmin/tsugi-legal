@@ -297,7 +297,14 @@
 
   @media (max-width: 860px) {
     .site-nav { padding: 12px 18px; gap: 14px; }
-    .nav-links { display: none !important; }
+    /* Same specificity as the rule that shows the active language's menu, or it wins and the
+       menu stays on one line with the buttons — the page was 759px wide on a 375px phone. */
+    .nav-links, #lang-fr:checked ~ header .nav-links.lang-panel-fr,
+    #lang-en:checked ~ header .nav-links.lang-panel-en, #lang-nl:checked ~ header .nav-links.lang-panel-nl { display: none !important; }
+    .nav-right { gap: 8px; }
+    .lang-switch label, .lang-switch a { padding: 5px 9px; }
+    .btn-play { padding: 8px 12px; font-size: 12px; }
+    .cat-page { padding-top: 88px; }
     main { padding: 0 18px; }
     section { padding: 64px 0; }
     .hero { grid-template-columns: 1fr; padding-top: 32px; }
@@ -311,9 +318,28 @@
     .feat-card, .feat-wide { grid-column: span 1; }
     .join-card { padding: 48px 24px; }
   }
+  @media (max-width: 560px) {
+    /* Two cards per row: title, poster and date are enough; the summary only made them a wall of text. */
+    .cat-grid .blurb { display: none; }
+    .cat-card { padding: 10px; }
+    .cat-card h3 { font-size: 14px; min-height: 0; }
+    .page-grid { gap: 10px; }
+    .fiche-body { gap: 18px; }
+    .fiche-poster { max-width: 220px; }
+  }
+  @media (max-width: 420px) {
+    /* The hero already has the Google Play button: on the smallest phones the header keeps logo + language. */
+    .site-nav .btn-play { display: none; }
+  }
 
   [data-reveal] { animation: rise .5s ease both; }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* 404 */
+  .notfound { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-top: 100px; }
+  .notfound h1 { font-size: clamp(30px, 6vw, 48px); }
+  .notfound p { color: var(--ink-dim); max-width: 52ch; }
+  .notfound .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 
 </style>
 </head>
@@ -437,7 +463,7 @@
           <h3>Manga</h3>
           <p>Chapitres lus, séries en cours ou terminées.</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manga">50 titres</span><span class="tile-more">Voir plus →</span></span>
-          <span class="tile-covers" data-tilekey="manga" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30013-BeslEMqiPhlk.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114416-XtRJ8tI9GtuI.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx192691-HomN3hQ6lTBm.jpg" alt="" loading="lazy"></span>
+          <span class="tile-covers" data-tilekey="manga" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30013-BeslEMqiPhlk.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx159655-Kv58QINz1rXm.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114416-XtRJ8tI9GtuI.jpg" alt="" loading="lazy"></span>
         </a>
         <a class="cat-tile hue-manhwa" href="/manhwa/" data-reveal="">
           <span class="cat-num">03</span>
@@ -451,7 +477,7 @@
           <h3>Manhua</h3>
           <p>Bande dessinée chinoise, cultivation et fantasy.</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manhua">50 titres</span><span class="tile-more">Voir plus →</span></span>
-          <span class="tile-covers" data-tilekey="manhua" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx116353-DYuIigXuPwpZ.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx160980-KAM0gr3dSMvB.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx220094-ZUpOQ5D0ifPM.png" alt="" loading="lazy"></span>
+          <span class="tile-covers" data-tilekey="manhua" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx116353-DYuIigXuPwpZ.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182852-zJr1AdWQWBsa.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b160143-0bRijdCKqbWG.jpg" alt="" loading="lazy"></span>
         </a>
         <a class="cat-tile hue-webtoon" href="/webtoon/" data-reveal="">
           <span class="cat-num">05</span>
@@ -541,8 +567,17 @@
       </a>
     
 
-      <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/manga/the-100-girlfriends-who-really-really-really-really-really-love-you/">
+      <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/manga/kusunoki-s-flunking-her-high-school-glow-up/">
         <span class="idx">02</span>
+        <h3>Kusunoki’s Flunking Her High School Glow-Up</h3>
+        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx159655-Kv58QINz1rXm.jpg" alt="Kusunoki’s Flunking Her High School Glow-Up" loading="lazy">
+        <p class="release-date">Manga · En cours</p>
+        <p class="blurb">Keisuke Shizuki and Shizuka Kusunoki are taking high school by storm with their good looks, but they share a dark secret…</p>
+      </a>
+    
+
+      <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/manga/the-100-girlfriends-who-really-really-really-really-really-love-you/">
+        <span class="idx">03</span>
         <h3>The 100 Girlfriends Who Really, Really, Really, Really, Really Love You</h3>
         <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114416-XtRJ8tI9GtuI.jpg" alt="The 100 Girlfriends Who Really, Really, Really, Really, Really Love You" loading="lazy">
         <p class="release-date">Manga · En cours</p>
@@ -551,21 +586,12 @@
     
 
       <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/manga/mikoto-chan-wa-kirawaretakunai/">
-        <span class="idx">03</span>
+        <span class="idx">04</span>
         <h3>Mikoto-chan wa Kirawaretakunai!</h3>
         <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx192691-HomN3hQ6lTBm.jpg" alt="Mikoto-chan wa Kirawaretakunai!" loading="lazy">
         <p class="release-date">Manga · En cours</p>
         <p class="blurb">My beautiful, big-breasted childhood friend, Mikoto, is completely in love with me.
 It sounds like a dream scenario that…</p>
-      </a>
-    
-
-      <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/manga/the-fragrant-flower-blooms-with-dignity/">
-        <span class="idx">04</span>
-        <h3>The Fragrant Flower Blooms With Dignity</h3>
-        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx140475-QEGtrmdvbpOv.jpg" alt="The Fragrant Flower Blooms With Dignity" loading="lazy">
-        <p class="release-date">Manga · En cours</p>
-        <p class="blurb">This story takes place in a particular town with two infamous schools in constant dispute: Chidori High, a boys' school …</p>
       </a>
     </div>
         </div>
@@ -620,30 +646,30 @@ It sounds like a dream scenario that…</p>
       </a>
     
 
-      <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/manhua/log-into-the-future/">
-        <span class="idx">02</span>
-        <h3>Log Into The Future</h3>
-        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx160980-KAM0gr3dSMvB.jpg" alt="Log Into The Future" loading="lazy">
-        <p class="release-date">Manhua · En cours</p>
-        <p class="blurb">300 years after mutated beasts ravaged the world, humanity began to lose ground, with only martial arts as their last li…</p>
-      </a>
-    
-
-      <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/manhua/jinguan-shi-xueba-xitong-dan-xiao-su-tongxue-de-haogan-du-zai-wenbu-ti/">
-        <span class="idx">03</span>
-        <h3>Jinguan Shi Xueba Xitong, Dan Xiao Su Tongxue de Haogan Du Zai Wenbu Tisheng</h3>
-        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx220094-ZUpOQ5D0ifPM.png" alt="Jinguan Shi Xueba Xitong, Dan Xiao Su Tongxue de Haogan Du Zai Wenbu Tisheng" loading="lazy">
-        <p class="release-date">Manhua · En cours</p>
-        <p class="blurb">The stubborn, hyper-competitive top student Chu Xun, who has to be the best his whole life, just happens to run into Su …</p>
-      </a>
-    
-
       <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/manhua/shut-up-evil-dragon-i-don-t-want-to-raise-a-child-with-you-anymore/">
-        <span class="idx">04</span>
+        <span class="idx">02</span>
         <h3>Shut up, Evil Dragon, I Don't Want to Raise A Child with You Anymore</h3>
         <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182852-zJr1AdWQWBsa.jpg" alt="Shut up, Evil Dragon, I Don't Want to Raise A Child with You Anymore" loading="lazy">
         <p class="release-date">Manhua · En cours</p>
         <p class="blurb">The dragon slayer Leon was defeated and captured by the Silver Dragon Queen. With his life on the line, he tried to use …</p>
+      </a>
+    
+
+      <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/manhua/astral-pet-store/">
+        <span class="idx">03</span>
+        <h3>Astral Pet Store</h3>
+        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b160143-0bRijdCKqbWG.jpg" alt="Astral Pet Store" loading="lazy">
+        <p class="release-date">Manhua · En cours</p>
+        <p class="blurb">In the era of astral pets, only the might of pets was essential! However, making the pets stronger has always been a slo…</p>
+      </a>
+    
+
+      <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/manhua/log-into-the-future/">
+        <span class="idx">04</span>
+        <h3>Log Into The Future</h3>
+        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx160980-KAM0gr3dSMvB.jpg" alt="Log Into The Future" loading="lazy">
+        <p class="release-date">Manhua · En cours</p>
+        <p class="blurb">300 years after mutated beasts ravaged the world, humanity began to lose ground, with only martial arts as their last li…</p>
       </a>
     </div>
         </div>
@@ -863,7 +889,7 @@ It sounds like a dream scenario that…</p>
           <h3>Manga</h3>
           <p>Chapters read, series ongoing or completed.</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manga">50 titles</span><span class="tile-more">See more →</span></span>
-          <span class="tile-covers" data-tilekey="manga" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30013-BeslEMqiPhlk.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114416-XtRJ8tI9GtuI.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx192691-HomN3hQ6lTBm.jpg" alt="" loading="lazy"></span>
+          <span class="tile-covers" data-tilekey="manga" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30013-BeslEMqiPhlk.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx159655-Kv58QINz1rXm.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114416-XtRJ8tI9GtuI.jpg" alt="" loading="lazy"></span>
         </a>
         <a class="cat-tile hue-manhwa" href="/en/manhwa/" data-reveal="">
           <span class="cat-num">03</span>
@@ -877,7 +903,7 @@ It sounds like a dream scenario that…</p>
           <h3>Manhua</h3>
           <p>Chinese comics, cultivation and fantasy.</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manhua">50 titles</span><span class="tile-more">See more →</span></span>
-          <span class="tile-covers" data-tilekey="manhua" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx116353-DYuIigXuPwpZ.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx160980-KAM0gr3dSMvB.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx220094-ZUpOQ5D0ifPM.png" alt="" loading="lazy"></span>
+          <span class="tile-covers" data-tilekey="manhua" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx116353-DYuIigXuPwpZ.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182852-zJr1AdWQWBsa.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b160143-0bRijdCKqbWG.jpg" alt="" loading="lazy"></span>
         </a>
         <a class="cat-tile hue-webtoon" href="/en/webtoon/" data-reveal="">
           <span class="cat-num">05</span>
@@ -967,8 +993,17 @@ It sounds like a dream scenario that…</p>
       </a>
     
 
-      <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/en/manga/the-100-girlfriends-who-really-really-really-really-really-love-you/">
+      <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/en/manga/kusunoki-s-flunking-her-high-school-glow-up/">
         <span class="idx">02</span>
+        <h3>Kusunoki’s Flunking Her High School Glow-Up</h3>
+        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx159655-Kv58QINz1rXm.jpg" alt="Kusunoki’s Flunking Her High School Glow-Up" loading="lazy">
+        <p class="release-date">Manga · Ongoing</p>
+        <p class="blurb">Keisuke Shizuki and Shizuka Kusunoki are taking high school by storm with their good looks, but they share a dark secret…</p>
+      </a>
+    
+
+      <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/en/manga/the-100-girlfriends-who-really-really-really-really-really-love-you/">
+        <span class="idx">03</span>
         <h3>The 100 Girlfriends Who Really, Really, Really, Really, Really Love You</h3>
         <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114416-XtRJ8tI9GtuI.jpg" alt="The 100 Girlfriends Who Really, Really, Really, Really, Really Love You" loading="lazy">
         <p class="release-date">Manga · Ongoing</p>
@@ -977,21 +1012,12 @@ It sounds like a dream scenario that…</p>
     
 
       <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/en/manga/mikoto-chan-wa-kirawaretakunai/">
-        <span class="idx">03</span>
+        <span class="idx">04</span>
         <h3>Mikoto-chan wa Kirawaretakunai!</h3>
         <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx192691-HomN3hQ6lTBm.jpg" alt="Mikoto-chan wa Kirawaretakunai!" loading="lazy">
         <p class="release-date">Manga · Ongoing</p>
         <p class="blurb">My beautiful, big-breasted childhood friend, Mikoto, is completely in love with me.
 It sounds like a dream scenario that…</p>
-      </a>
-    
-
-      <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/en/manga/the-fragrant-flower-blooms-with-dignity/">
-        <span class="idx">04</span>
-        <h3>The Fragrant Flower Blooms With Dignity</h3>
-        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx140475-QEGtrmdvbpOv.jpg" alt="The Fragrant Flower Blooms With Dignity" loading="lazy">
-        <p class="release-date">Manga · Ongoing</p>
-        <p class="blurb">This story takes place in a particular town with two infamous schools in constant dispute: Chidori High, a boys' school …</p>
       </a>
     </div>
         </div>
@@ -1046,30 +1072,30 @@ It sounds like a dream scenario that…</p>
       </a>
     
 
-      <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/en/manhua/log-into-the-future/">
-        <span class="idx">02</span>
-        <h3>Log Into The Future</h3>
-        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx160980-KAM0gr3dSMvB.jpg" alt="Log Into The Future" loading="lazy">
-        <p class="release-date">Manhua · Ongoing</p>
-        <p class="blurb">300 years after mutated beasts ravaged the world, humanity began to lose ground, with only martial arts as their last li…</p>
-      </a>
-    
-
-      <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/en/manhua/jinguan-shi-xueba-xitong-dan-xiao-su-tongxue-de-haogan-du-zai-wenbu-ti/">
-        <span class="idx">03</span>
-        <h3>Jinguan Shi Xueba Xitong, Dan Xiao Su Tongxue de Haogan Du Zai Wenbu Tisheng</h3>
-        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx220094-ZUpOQ5D0ifPM.png" alt="Jinguan Shi Xueba Xitong, Dan Xiao Su Tongxue de Haogan Du Zai Wenbu Tisheng" loading="lazy">
-        <p class="release-date">Manhua · Ongoing</p>
-        <p class="blurb">The stubborn, hyper-competitive top student Chu Xun, who has to be the best his whole life, just happens to run into Su …</p>
-      </a>
-    
-
       <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/en/manhua/shut-up-evil-dragon-i-don-t-want-to-raise-a-child-with-you-anymore/">
-        <span class="idx">04</span>
+        <span class="idx">02</span>
         <h3>Shut up, Evil Dragon, I Don't Want to Raise A Child with You Anymore</h3>
         <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182852-zJr1AdWQWBsa.jpg" alt="Shut up, Evil Dragon, I Don't Want to Raise A Child with You Anymore" loading="lazy">
         <p class="release-date">Manhua · Ongoing</p>
         <p class="blurb">The dragon slayer Leon was defeated and captured by the Silver Dragon Queen. With his life on the line, he tried to use …</p>
+      </a>
+    
+
+      <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/en/manhua/astral-pet-store/">
+        <span class="idx">03</span>
+        <h3>Astral Pet Store</h3>
+        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b160143-0bRijdCKqbWG.jpg" alt="Astral Pet Store" loading="lazy">
+        <p class="release-date">Manhua · Ongoing</p>
+        <p class="blurb">In the era of astral pets, only the might of pets was essential! However, making the pets stronger has always been a slo…</p>
+      </a>
+    
+
+      <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/en/manhua/log-into-the-future/">
+        <span class="idx">04</span>
+        <h3>Log Into The Future</h3>
+        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx160980-KAM0gr3dSMvB.jpg" alt="Log Into The Future" loading="lazy">
+        <p class="release-date">Manhua · Ongoing</p>
+        <p class="blurb">300 years after mutated beasts ravaged the world, humanity began to lose ground, with only martial arts as their last li…</p>
       </a>
     </div>
         </div>
@@ -1289,7 +1315,7 @@ It sounds like a dream scenario that…</p>
           <h3>Manga</h3>
           <p>Gelezen hoofdstukken, lopende of afgeronde series.</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manga">50 titels</span><span class="tile-more">Meer zien →</span></span>
-          <span class="tile-covers" data-tilekey="manga" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30013-BeslEMqiPhlk.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114416-XtRJ8tI9GtuI.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx192691-HomN3hQ6lTBm.jpg" alt="" loading="lazy"></span>
+          <span class="tile-covers" data-tilekey="manga" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30013-BeslEMqiPhlk.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx159655-Kv58QINz1rXm.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114416-XtRJ8tI9GtuI.jpg" alt="" loading="lazy"></span>
         </a>
         <a class="cat-tile hue-manhwa" href="/nl/manhwa/" data-reveal="">
           <span class="cat-num">03</span>
@@ -1303,7 +1329,7 @@ It sounds like a dream scenario that…</p>
           <h3>Manhua</h3>
           <p>Chinese strips, cultivation en fantasy.</p>
           <span class="tile-foot"><span class="tile-count" data-tilekey="manhua">50 titels</span><span class="tile-more">Meer zien →</span></span>
-          <span class="tile-covers" data-tilekey="manhua" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx116353-DYuIigXuPwpZ.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx160980-KAM0gr3dSMvB.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx220094-ZUpOQ5D0ifPM.png" alt="" loading="lazy"></span>
+          <span class="tile-covers" data-tilekey="manhua" aria-hidden="true"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx116353-DYuIigXuPwpZ.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182852-zJr1AdWQWBsa.jpg" alt="" loading="lazy"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b160143-0bRijdCKqbWG.jpg" alt="" loading="lazy"></span>
         </a>
         <a class="cat-tile hue-webtoon" href="/nl/webtoon/" data-reveal="">
           <span class="cat-num">05</span>
@@ -1393,8 +1419,17 @@ It sounds like a dream scenario that…</p>
       </a>
     
 
-      <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/nl/manga/the-100-girlfriends-who-really-really-really-really-really-love-you/">
+      <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/nl/manga/kusunoki-s-flunking-her-high-school-glow-up/">
         <span class="idx">02</span>
+        <h3>Kusunoki’s Flunking Her High School Glow-Up</h3>
+        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx159655-Kv58QINz1rXm.jpg" alt="Kusunoki’s Flunking Her High School Glow-Up" loading="lazy">
+        <p class="release-date">Manga · Lopend</p>
+        <p class="blurb">Keisuke Shizuki and Shizuka Kusunoki are taking high school by storm with their good looks, but they share a dark secret…</p>
+      </a>
+    
+
+      <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/nl/manga/the-100-girlfriends-who-really-really-really-really-really-love-you/">
+        <span class="idx">03</span>
         <h3>The 100 Girlfriends Who Really, Really, Really, Really, Really Love You</h3>
         <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114416-XtRJ8tI9GtuI.jpg" alt="The 100 Girlfriends Who Really, Really, Really, Really, Really Love You" loading="lazy">
         <p class="release-date">Manga · Lopend</p>
@@ -1403,21 +1438,12 @@ It sounds like a dream scenario that…</p>
     
 
       <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/nl/manga/mikoto-chan-wa-kirawaretakunai/">
-        <span class="idx">03</span>
+        <span class="idx">04</span>
         <h3>Mikoto-chan wa Kirawaretakunai!</h3>
         <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx192691-HomN3hQ6lTBm.jpg" alt="Mikoto-chan wa Kirawaretakunai!" loading="lazy">
         <p class="release-date">Manga · Lopend</p>
         <p class="blurb">My beautiful, big-breasted childhood friend, Mikoto, is completely in love with me.
 It sounds like a dream scenario that…</p>
-      </a>
-    
-
-      <a class="cat-card dynamic" data-cat="manga" data-reveal="" style="grid-column: span 1;" href="/nl/manga/the-fragrant-flower-blooms-with-dignity/">
-        <span class="idx">04</span>
-        <h3>The Fragrant Flower Blooms With Dignity</h3>
-        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx140475-QEGtrmdvbpOv.jpg" alt="The Fragrant Flower Blooms With Dignity" loading="lazy">
-        <p class="release-date">Manga · Lopend</p>
-        <p class="blurb">This story takes place in a particular town with two infamous schools in constant dispute: Chidori High, a boys' school …</p>
       </a>
     </div>
         </div>
@@ -1472,30 +1498,30 @@ It sounds like a dream scenario that…</p>
       </a>
     
 
-      <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/nl/manhua/log-into-the-future/">
-        <span class="idx">02</span>
-        <h3>Log Into The Future</h3>
-        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx160980-KAM0gr3dSMvB.jpg" alt="Log Into The Future" loading="lazy">
-        <p class="release-date">Manhua · Lopend</p>
-        <p class="blurb">300 years after mutated beasts ravaged the world, humanity began to lose ground, with only martial arts as their last li…</p>
-      </a>
-    
-
-      <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/nl/manhua/jinguan-shi-xueba-xitong-dan-xiao-su-tongxue-de-haogan-du-zai-wenbu-ti/">
-        <span class="idx">03</span>
-        <h3>Jinguan Shi Xueba Xitong, Dan Xiao Su Tongxue de Haogan Du Zai Wenbu Tisheng</h3>
-        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx220094-ZUpOQ5D0ifPM.png" alt="Jinguan Shi Xueba Xitong, Dan Xiao Su Tongxue de Haogan Du Zai Wenbu Tisheng" loading="lazy">
-        <p class="release-date">Manhua · Lopend</p>
-        <p class="blurb">The stubborn, hyper-competitive top student Chu Xun, who has to be the best his whole life, just happens to run into Su …</p>
-      </a>
-    
-
       <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/nl/manhua/shut-up-evil-dragon-i-don-t-want-to-raise-a-child-with-you-anymore/">
-        <span class="idx">04</span>
+        <span class="idx">02</span>
         <h3>Shut up, Evil Dragon, I Don't Want to Raise A Child with You Anymore</h3>
         <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182852-zJr1AdWQWBsa.jpg" alt="Shut up, Evil Dragon, I Don't Want to Raise A Child with You Anymore" loading="lazy">
         <p class="release-date">Manhua · Lopend</p>
         <p class="blurb">The dragon slayer Leon was defeated and captured by the Silver Dragon Queen. With his life on the line, he tried to use …</p>
+      </a>
+    
+
+      <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/nl/manhua/astral-pet-store/">
+        <span class="idx">03</span>
+        <h3>Astral Pet Store</h3>
+        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b160143-0bRijdCKqbWG.jpg" alt="Astral Pet Store" loading="lazy">
+        <p class="release-date">Manhua · Lopend</p>
+        <p class="blurb">In the era of astral pets, only the might of pets was essential! However, making the pets stronger has always been a slo…</p>
+      </a>
+    
+
+      <a class="cat-card dynamic" data-cat="manhua" data-reveal="" style="grid-column: span 1;" href="/nl/manhua/log-into-the-future/">
+        <span class="idx">04</span>
+        <h3>Log Into The Future</h3>
+        <img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx160980-KAM0gr3dSMvB.jpg" alt="Log Into The Future" loading="lazy">
+        <p class="release-date">Manhua · Lopend</p>
+        <p class="blurb">300 years after mutated beasts ravaged the world, humanity began to lose ground, with only martial arts as their last li…</p>
       </a>
     </div>
         </div>

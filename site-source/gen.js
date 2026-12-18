@@ -394,6 +394,41 @@ for (const [src, dir] of [['privacy-policy.html', 'confidentialite'], ['terms.ht
   fs.copyFileSync(new URL(`../${src}`, import.meta.url), new URL(`../${dir}/index.html`, import.meta.url));
 }
 
+// Custom 404 (Vercel and GitHub Pages both serve /404.html): an announcement that came out leaves the
+// lists and its page disappears, so old links must land somewhere that leads back into the site.
+fs.writeFileSync(new URL('../404.html', import.meta.url), `<!DOCTYPE html><html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>TSUGI — Page introuvable</title>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="/"><span class="glyph">次</span><strong>TSUGI</strong></a>
+  <div class="nav-right"><div class="lang-switch"><a href="/">FR</a><a href="/en/">EN</a><a href="/nl/">NL</a></div></div>
+</header>
+<main class="section notfound">
+  <h1 id="nf-title">Cette page n’existe plus.</h1>
+  <p id="nf-text">L’annonce est peut-être déjà sortie : TSUGI ne garde que ce qui arrive. Retrouvez les prochaines sorties par catégorie.</p>
+  <div class="btns"><a class="btn btn-primary" id="nf-home" href="/">Accueil</a><a class="btn btn-ghost" id="nf-cats" href="/#categories">Voir les catégories</a></div>
+</main>
+<script>
+var L = { en: ['This page no longer exists.', 'The announcement may already be out: TSUGI only keeps what is coming. Find the next releases by category.', 'Home', 'View categories'],
+          nl: ['Deze pagina bestaat niet meer.', 'De aankondiging is misschien al uit: TSUGI bewaart alleen wat eraan komt. Bekijk de volgende releases per categorie.', 'Home', 'Bekijk categorieën'] };
+var m = location.pathname.match(/^\/(en|nl)\//);
+if (m) {
+  var t = L[m[1]]; document.documentElement.lang = m[1];
+  document.getElementById('nf-title').textContent = t[0]; document.getElementById('nf-text').textContent = t[1];
+  document.getElementById('nf-home').textContent = t[2]; document.getElementById('nf-home').href = '/' + m[1] + '/';
+  document.getElementById('nf-cats').textContent = t[3]; document.getElementById('nf-cats').href = '/' + m[1] + '/#categories';
+}
+</script>
+</body></html>
+`);
+
 // Shared assets for the clean-URL pages written by pages.js.
 fs.mkdirSync(new URL('../assets/', import.meta.url), { recursive: true });
 fs.writeFileSync(new URL('../assets/site.css', import.meta.url), style);
