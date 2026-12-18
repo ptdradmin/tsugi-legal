@@ -338,7 +338,7 @@ ${style}
 ${langs.map(l => `<input type="radio" name="lang" id="lang-${l}"${l === cur ? ' checked' : ''}>`).join('\n')}
 
 <header class="site-nav">
-  <a class="brand" href="#top"><span class="glyph">次</span><strong>TSUGI</strong></a>
+  <a class="brand" href="#top"><span class="glyph">次</span><strong>TSUGI<span class="dot">.</span></strong></a>
 ${langs.map(navHtml).join('')}
   <div class="nav-right">
     <div class="lang-switch">
@@ -406,7 +406,7 @@ fs.writeFileSync(new URL('../404.html', import.meta.url), `<!DOCTYPE html><html 
 </head>
 <body>
 <header class="site-nav">
-  <a class="brand" href="/"><span class="glyph">次</span><strong>TSUGI</strong></a>
+  <a class="brand" href="/"><span class="glyph">次</span><strong>TSUGI<span class="dot">.</span></strong></a>
   <div class="nav-right"><div class="lang-switch"><a href="/">FR</a><a href="/en/">EN</a><a href="/nl/">NL</a></div></div>
 </header>
 <main class="section notfound">

@@ -38,7 +38,7 @@ function page(relPath, lang, config, title, description) {
 </head>
 <body>
 <header class="site-nav">
-  <a class="brand" href="/${LANG_PREFIX[lang]}#categories"><span class="glyph">次</span><strong>TSUGI</strong></a>
+  <a class="brand" href="/${LANG_PREFIX[lang]}#categories"><span class="glyph">次</span><strong>TSUGI<span class="dot">.</span></strong></a>
   <div class="nav-right">
     <div class="lang-switch">${switcher}</div>
     <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=app.tsugi.android">Google Play</a>
