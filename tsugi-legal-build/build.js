@@ -719,9 +719,8 @@ async function main() {
       }
     }
   }
-  // Last updated timestamp — remove yesterday's before adding today's.
+  // No "last updated" stamp in the footer (removed on request); also clears one left by an older build.
   $('footer .foot-brand .last-updated').remove();
-  $('footer .foot-brand').prepend(`<span class="last-updated" style="margin-right:16px;font-size:11px;color:var(--ink-faint);">Mis à jour: ${new Date().toISOString().slice(0, 10)}</span>`);
   fs.writeFileSync(homePath, $.html());
   log('BUILD', `Written to ${homePath}`);
   }
