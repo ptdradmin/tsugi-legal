@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSUGI — Cookies et vie privée / Cookies and privacy / Cookies en privacy</title>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Same tokens as the site (site-source/style.css): ink neutrals, the logo's orange as the only accent. */
+  :root {
+    --bg: #0b0d14; --bg-1: #11141c;
+    --line: rgba(238,240,245,0.08);
+    --ink: #eef0f5; --ink-dim: #a3a9b8; --ink-faint: #7a8296;
+    --accent: #e2492d;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  header { max-width: 720px; margin: 0 auto; padding: 32px 24px 0; }
+  .back-link { display: inline-block; font-size: 13px; color: var(--ink-faint); text-decoration: none; margin-bottom: 24px; transition: color 160ms var(--ease); }
+  .back-link:hover { color: var(--ink); }
+  .brand { font-size: 20px; font-weight: 600; letter-spacing: 0.02em; }
+  .brand .dot { color: var(--accent); }
+  .tagline { font-size: 13px; color: var(--ink-faint); margin-top: 4px; }
+  nav.lang-switch { max-width: 720px; margin: 32px auto 0; padding: 0 24px; display: flex; gap: 20px; }
+  nav.lang-switch label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; padding: 4px 0;
+    color: var(--ink-faint); cursor: pointer; user-select: none; transition: color 160ms var(--ease);
+  }
+  nav.lang-switch label:hover { color: var(--ink); }
+  input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+  #lang-fr:checked ~ nav.lang-switch label[for="lang-fr"],
+  #lang-en:checked ~ nav.lang-switch label[for="lang-en"],
+  #lang-nl:checked ~ nav.lang-switch label[for="lang-nl"] { color: var(--ink); box-shadow: inset 0 -1px 0 var(--accent); }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 24px 96px; }
+  .panel { display: none; }
+  #lang-fr:checked ~ main #panel-fr,
+  #lang-en:checked ~ main #panel-en,
+  #lang-nl:checked ~ main #panel-nl { display: block; }
+  h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 48px); line-height: 1.05; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .updated { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--ink-faint); margin: 0 0 40px; }
+  h2 { font-size: 16px; font-weight: 500; color: var(--ink); margin: 40px 0 8px; }
+  p { color: var(--ink-dim); font-size: 15px; margin: 0 0 8px; max-width: 68ch; }
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  footer { max-width: 720px; margin: 0 auto; padding: 24px 24px 48px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 13px; }
+  footer a { color: var(--ink-faint); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<link rel="canonical" href="https://tsugi.stud-in.be/cookies/">
+</head>
+<body>
+
+<input type="radio" name="lang" id="lang-fr" checked>
+<input type="radio" name="lang" id="lang-en">
+<input type="radio" name="lang" id="lang-nl">
+
+<header>
+  <a class="back-link" href="/">&larr; Retour à l'accueil / Back to home / Terug naar home</a>
+  <div class="brand"><a href="/" style="color:inherit;text-decoration:none;">TSUGI<span class="dot">.</span></a></div>
+  <div class="tagline">次 — ce qui arrive</div>
+</header>
+
+<nav class="lang-switch">
+  <label for="lang-fr">Français</label>
+  <label for="lang-en">English</label>
+  <label for="lang-nl">Nederlands</label>
+</nav>
+
+<main>
+<div class="panel" id="panel-fr">
+<h1>Cookies et vie privée</h1>
+<p class="updated">Dernière mise à jour : décembre 2026</p>
+<h2>Ce site web</h2>
+<p>Le site tsugi.stud-in.be ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience ni de publicité. Il n'y a donc pas de bannière de consentement.</p>
+<p>Les polices sont chargées depuis Google Fonts : votre navigateur contacte alors les serveurs de Google, qui reçoivent votre adresse IP. Les affiches viennent des serveurs de TMDB, AniList, MangaDex et IGDB, avec le même effet.</p>
+<h2>L'application</h2>
+<p>TSUGI est une application native : elle n'utilise pas de cookies au sens web du terme. Voici les mécanismes équivalents réellement utilisés.</p>
+<h2>Stockage essentiel (toujours actif, pas de consentement nécessaire)</h2>
+<p>Un jeton de session chiffré (JWT), pour rester connecté entre deux ouvertures de l'application.</p>
+<p>Vos préférences (langue, thème, réglages de notification), stockées localement via SharedPreferences chiffrées (AES-256).</p>
+<p>Votre liste de suivi hors ligne, dans une base locale (Room/SQLite).</p>
+<h2>Ce que TSUGI n'utilise pas</h2>
+<p>Aucun cookie ou identifiant publicitaire.</p>
+<p>Aucun SDK d'analyse comportementale ou de tracking à des fins marketing.</p>
+<p>Aucune revente de données à des tiers.</p>
+<h2>Vos droits</h2>
+<p>Ces éléments sont strictement nécessaires au fonctionnement de l'application (authentification, préférences) : ils ne requièrent pas de consentement au sens de la directive ePrivacy. Vous pouvez les effacer à tout moment en vous déconnectant ou en supprimant les données de l'application depuis les réglages Android.</p>
+<p>Pour le reste de vos données, voir la Politique de confidentialité.</p>
+</div>
+<div class="panel" id="panel-en">
+<h1>Cookies and privacy</h1>
+<p class="updated">Last updated: December 2026</p>
+<h2>This website</h2>
+<p>tsugi.stud-in.be sets no cookies and uses no audience measurement or advertising tools, so there is no consent banner.</p>
+<p>Fonts are loaded from Google Fonts: your browser contacts Google's servers, which receive your IP address. Posters come from the TMDB, AniList, MangaDex and IGDB servers, with the same effect.</p>
+<h2>The app</h2>
+<p>TSUGI is a native app: it doesn't use web-style cookies. Here are the equivalent mechanisms it actually uses.</p>
+<h2>Essential storage (always active, no consent needed)</h2>
+<p>An encrypted session token (JWT), to keep you signed in between app launches.</p>
+<p>Your preferences (language, theme, notification settings), stored locally via encrypted SharedPreferences (AES-256).</p>
+<p>Your offline watchlist, in a local database (Room/SQLite).</p>
+<h2>What TSUGI does not use</h2>
+<p>No cookies or advertising identifiers.</p>
+<p>No behavioral analytics or marketing tracking SDK.</p>
+<p>No reselling of data to third parties.</p>
+<h2>Your rights</h2>
+<p>These are strictly necessary for the app to function (authentication, preferences) and don't require consent under the ePrivacy directive. You can clear them anytime by signing out or clearing the app's data from Android settings.</p>
+<p>For the rest of your data, see the Privacy Policy.</p>
+</div>
+<div class="panel" id="panel-nl">
+<h1>Cookies en privacy</h1>
+<p class="updated">Laatst bijgewerkt: december 2026</p>
+<h2>Deze website</h2>
+<p>tsugi.stud-in.be plaatst geen cookies en gebruikt geen tools voor bezoekersmeting of advertenties. Er is dus geen toestemmingsbanner.</p>
+<p>Lettertypen worden geladen via Google Fonts: je browser maakt dan contact met de servers van Google, die je IP-adres ontvangen. Posters komen van de servers van TMDB, AniList, MangaDex en IGDB, met hetzelfde gevolg.</p>
+<h2>De app</h2>
+<p>TSUGI is een native app: het gebruikt geen cookies in de webbetekenis. Dit zijn de gelijkwaardige mechanismen die daadwerkelijk worden gebruikt.</p>
+<h2>Essentiële opslag (altijd actief, geen toestemming nodig)</h2>
+<p>Een versleuteld sessietoken (JWT), om ingelogd te blijven tussen twee keer openen van de app.</p>
+<p>Je voorkeuren (taal, thema, meldingsinstellingen), lokaal opgeslagen via versleutelde SharedPreferences (AES-256).</p>
+<p>Je offline volglijst, in een lokale database (Room/SQLite).</p>
+<h2>Wat TSUGI niet gebruikt</h2>
+<p>Geen cookies of advertentie-ID's.</p>
+<p>Geen SDK voor gedragsanalyse of tracking voor marketingdoeleinden.</p>
+<p>Geen doorverkoop van gegevens aan derden.</p>
+<h2>Jouw rechten</h2>
+<p>Deze elementen zijn strikt noodzakelijk voor de werking van de app (authenticatie, voorkeuren) en vereisen geen toestemming onder de ePrivacy-richtlijn. Je kunt ze op elk moment wissen door uit te loggen of de app-gegevens te wissen via de Android-instellingen.</p>
+<p>Voor je overige gegevens, zie het Privacybeleid.</p>
+</div>
+</main>
+
+<footer>
+  TSUGI — <a href="mailto:contact-tsugi@stud-in.be">contact-tsugi@stud-in.be</a> — <a href="/confidentialite/">Confidentialité</a> · <a href="/conditions/">Conditions</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/cookies/">Cookies et vie privée</a>
+</footer>
+
+</body>
+</html>

@@ -73,7 +73,7 @@ const T = {
     ],
     joinTitle: 'Rejoignez TSUGI', joinBody: 'Une seule liste pour tout ce que vous attendez',
     ctaContact: 'Nous contacter',
-    footLinks: ['FAQ', 'Politique de confidentialité', 'Conditions d’utilisation'],
+    footLinks: ['FAQ', 'Politique de confidentialité', 'Conditions d’utilisation', 'Mentions légales', 'Cookies et vie privée'],
   },
   en: {
     nav: ['Categories', 'Features', 'FAQ', 'Privacy'],
@@ -121,7 +121,7 @@ const T = {
     ],
     joinTitle: 'Join TSUGI', joinBody: "One list for everything you're waiting for",
     ctaContact: 'Contact us',
-    footLinks: ['FAQ', 'Privacy Policy', 'Terms of Use'],
+    footLinks: ['FAQ', 'Privacy Policy', 'Terms of Use', 'Legal notices', 'Cookies and privacy'],
   },
   nl: {
     nav: ['Categorieën', 'Functies', 'FAQ', 'Privacy'],
@@ -169,7 +169,7 @@ const T = {
     ],
     joinTitle: 'Word deel van TSUGI', joinBody: 'Eén lijst voor alles waar je op wacht',
     ctaContact: 'Contacteer ons',
-    footLinks: ['FAQ', 'Privacybeleid', 'Gebruiksvoorwaarden'],
+    footLinks: ['FAQ', 'Privacybeleid', 'Gebruiksvoorwaarden', 'Juridische vermeldingen', 'Cookies en privacy'],
   },
 };
 
@@ -307,6 +307,8 @@ function footerBrand(lang) {
         <a href="#${sid('faq', lang)}">${esc(t.footLinks[0])}</a>
         <a href="/confidentialite/">${esc(t.footLinks[1])}</a>
         <a href="/conditions/">${esc(t.footLinks[2])}</a>
+        <a href="/mentions-legales/">${esc(t.footLinks[3])}</a>
+        <a href="/cookies/">${esc(t.footLinks[4])}</a>
       </nav>
     </div>`;
 }
@@ -388,7 +390,7 @@ const pageI18n = Object.fromEntries(langs.map(l => [l, {
 }]));
 // Legal pages at clean URLs. privacy-policy.html / terms.html stay the hand-edited sources and keep
 // serving the full page at their old address (the Play Store listing links privacy-policy.html).
-for (const [src, dir] of [['privacy-policy.html', 'confidentialite'], ['terms.html', 'conditions']]) {
+for (const [src, dir] of [['privacy-policy.html', 'confidentialite'], ['terms.html', 'conditions'], ['legal-notices.html', 'mentions-legales'], ['cookies.html', 'cookies']]) {
   fs.mkdirSync(new URL(`../${dir}/`, import.meta.url), { recursive: true });
   fs.copyFileSync(new URL(`../${src}`, import.meta.url), new URL(`../${dir}/index.html`, import.meta.url));
 }

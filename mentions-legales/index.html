@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSUGI — Mentions légales / Legal notices / Juridische vermeldingen</title>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Same tokens as the site (site-source/style.css): ink neutrals, the logo's orange as the only accent. */
+  :root {
+    --bg: #0b0d14; --bg-1: #11141c;
+    --line: rgba(238,240,245,0.08);
+    --ink: #eef0f5; --ink-dim: #a3a9b8; --ink-faint: #7a8296;
+    --accent: #e2492d;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  header { max-width: 720px; margin: 0 auto; padding: 32px 24px 0; }
+  .back-link { display: inline-block; font-size: 13px; color: var(--ink-faint); text-decoration: none; margin-bottom: 24px; transition: color 160ms var(--ease); }
+  .back-link:hover { color: var(--ink); }
+  .brand { font-size: 20px; font-weight: 600; letter-spacing: 0.02em; }
+  .brand .dot { color: var(--accent); }
+  .tagline { font-size: 13px; color: var(--ink-faint); margin-top: 4px; }
+  nav.lang-switch { max-width: 720px; margin: 32px auto 0; padding: 0 24px; display: flex; gap: 20px; }
+  nav.lang-switch label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; padding: 4px 0;
+    color: var(--ink-faint); cursor: pointer; user-select: none; transition: color 160ms var(--ease);
+  }
+  nav.lang-switch label:hover { color: var(--ink); }
+  input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+  #lang-fr:checked ~ nav.lang-switch label[for="lang-fr"],
+  #lang-en:checked ~ nav.lang-switch label[for="lang-en"],
+  #lang-nl:checked ~ nav.lang-switch label[for="lang-nl"] { color: var(--ink); box-shadow: inset 0 -1px 0 var(--accent); }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 24px 96px; }
+  .panel { display: none; }
+  #lang-fr:checked ~ main #panel-fr,
+  #lang-en:checked ~ main #panel-en,
+  #lang-nl:checked ~ main #panel-nl { display: block; }
+  h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 48px); line-height: 1.05; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .updated { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--ink-faint); margin: 0 0 40px; }
+  h2 { font-size: 16px; font-weight: 500; color: var(--ink); margin: 40px 0 8px; }
+  p { color: var(--ink-dim); font-size: 15px; margin: 0 0 8px; max-width: 68ch; }
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  footer { max-width: 720px; margin: 0 auto; padding: 24px 24px 48px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 13px; }
+  footer a { color: var(--ink-faint); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<link rel="canonical" href="https://tsugi.stud-in.be/mentions-legales/">
+</head>
+<body>
+
+<input type="radio" name="lang" id="lang-fr" checked>
+<input type="radio" name="lang" id="lang-en">
+<input type="radio" name="lang" id="lang-nl">
+
+<header>
+  <a class="back-link" href="/">&larr; Retour à l'accueil / Back to home / Terug naar home</a>
+  <div class="brand"><a href="/" style="color:inherit;text-decoration:none;">TSUGI<span class="dot">.</span></a></div>
+  <div class="tagline">次 — ce qui arrive</div>
+</header>
+
+<nav class="lang-switch">
+  <label for="lang-fr">Français</label>
+  <label for="lang-en">English</label>
+  <label for="lang-nl">Nederlands</label>
+</nav>
+
+<main>
+<div class="panel" id="panel-fr">
+<h1>Mentions légales</h1>
+<p class="updated">Dernière mise à jour : décembre 2026</p>
+<h2>Éditeur</h2>
+<p>TSUGI est publié à titre individuel, joignable à l'adresse <a href="mailto:contact-tsugi@stud-in.be">contact-tsugi@stud-in.be</a>. Il ne s'agit pas d'une société commerciale enregistrée.</p>
+<h2>Hébergement</h2>
+<p>Site web : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis</p>
+<p>Backend et base de données de l'application : Supabase Inc.</p>
+<p>Distribution de l'application : Google Play, Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande</p>
+<h2>Propriété intellectuelle</h2>
+<p>Le nom TSUGI, son logo et son interface appartiennent à l'éditeur. Les titres, visuels et métadonnées affichés proviennent de bases de données tierces publiques (AniList, MangaDex, TMDB, TVMaze, IGDB, etc.) et restent la propriété de leurs ayants droit respectifs. Voir les Conditions d'utilisation.</p>
+<h2>Contact</h2>
+<p>Pour toute question, réclamation ou signalement concernant le site ou l'application : <a href="mailto:contact-tsugi@stud-in.be">contact-tsugi@stud-in.be</a>.</p>
+<h2>Médiation à la consommation (Belgique)</h2>
+<p>En cas de litige non résolu directement avec l'éditeur, vous pouvez saisir le Service de Médiation pour le Consommateur : <a href="https://mediationconsommateur.be">mediationconsommateur.be</a>.</p>
+</div>
+<div class="panel" id="panel-en">
+<h1>Legal notices</h1>
+<p class="updated">Last updated: December 2026</p>
+<h2>Publisher</h2>
+<p>TSUGI is published by an individual developer, reachable at <a href="mailto:contact-tsugi@stud-in.be">contact-tsugi@stud-in.be</a>. It is not a registered commercial company.</p>
+<h2>Hosting</h2>
+<p>Website: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States</p>
+<p>App backend and database: Supabase Inc.</p>
+<p>App distribution: Google Play, Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland</p>
+<h2>Intellectual property</h2>
+<p>The TSUGI name, logo and interface belong to the publisher. Titles, artwork and metadata displayed come from public third-party databases (AniList, MangaDex, TMDB, TVMaze, IGDB, etc.) and remain the property of their respective rights holders. See the Terms of Use.</p>
+<h2>Contact</h2>
+<p>For any question, complaint or report concerning the website or the app: <a href="mailto:contact-tsugi@stud-in.be">contact-tsugi@stud-in.be</a>.</p>
+<h2>Consumer mediation (Belgium)</h2>
+<p>If a dispute cannot be resolved directly with the publisher, Belgian consumers may contact the Consumer Mediation Service: <a href="https://mediationconsommateur.be">mediationconsommateur.be</a>.</p>
+</div>
+<div class="panel" id="panel-nl">
+<h1>Juridische vermeldingen</h1>
+<p class="updated">Laatst bijgewerkt: december 2026</p>
+<h2>Uitgever</h2>
+<p>TSUGI wordt uitgegeven door een individuele ontwikkelaar, bereikbaar via <a href="mailto:contact-tsugi@stud-in.be">contact-tsugi@stud-in.be</a>. Het is geen geregistreerde commerciële onderneming.</p>
+<h2>Hosting</h2>
+<p>Website: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, Verenigde Staten</p>
+<p>Backend en database van de app: Supabase Inc.</p>
+<p>Distributie van de app: Google Play, Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ierland</p>
+<h2>Intellectueel eigendom</h2>
+<p>De naam TSUGI, het logo en de interface zijn eigendom van de uitgever. Getoonde titels, afbeeldingen en metadata zijn afkomstig van publieke databanken van derden (AniList, MangaDex, TMDB, TVMaze, IGDB, enz.) en blijven eigendom van hun respectieve rechthebbenden. Zie de Gebruiksvoorwaarden.</p>
+<h2>Contact</h2>
+<p>Voor vragen, klachten of meldingen over de website of de app: <a href="mailto:contact-tsugi@stud-in.be">contact-tsugi@stud-in.be</a>.</p>
+<h2>Consumentenbemiddeling (België)</h2>
+<p>Als een geschil niet rechtstreeks met de uitgever kan worden opgelost, kunnen Belgische consumenten terecht bij de Consumentenombudsdienst: <a href="https://mediationconsommateur.be">mediationconsommateur.be</a>.</p>
+</div>
+</main>
+
+<footer>
+  TSUGI — <a href="mailto:contact-tsugi@stud-in.be">contact-tsugi@stud-in.be</a> — <a href="/confidentialite/">Confidentialité</a> · <a href="/conditions/">Conditions</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/cookies/">Cookies et vie privée</a>
+</footer>
+
+</body>
+</html>

@@ -263,7 +263,7 @@
   .foot-brand { display: none !important; max-width: 1200px; margin: 0 auto; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--ink-faint); font-size: 13px; }
   .foot-brand a { color: var(--ink-faint); transition: color 160ms var(--ease); }
   .foot-brand a:hover { color: var(--ink); }
-  .foot-links { display: flex; gap: 16px; margin-left: auto; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-left: auto; }
 
   /* ---------- 404 ---------- */
   .notfound { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: 16px; border-top: none; }
